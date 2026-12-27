@@ -2,62 +2,95 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg" />
-    <img alt="zh683 — AI Agent &amp; Systems Engineer" src="./assets/banner-dark.svg" width="100%" />
+    <img alt="Zeno (@zh683) — AI Agent &amp; Systems Engineer" src="./assets/banner-dark.svg" width="100%" />
   </picture>
 </p>
 
 <p align="center">
   <samp>
-    <a href="#start-here">start here</a> &nbsp;·&nbsp;
-    <a href="#engineering-focus">focus</a> &nbsp;·&nbsp;
-    <a href="#stack">stack</a> &nbsp;·&nbsp;
-    <a href="#recent-activity">activity</a> &nbsp;·&nbsp;
-    <a href="https://github.com/zh683?tab=repositories">repositories</a>
+    <a href="#system-telemetry">telemetry</a> &nbsp;·&nbsp;
+    <a href="#featured-work">projects</a> &nbsp;·&nbsp;
+    <a href="#tech-stack">stack</a> &nbsp;·&nbsp;
+    <a href="#shipping-log">activity</a> &nbsp;·&nbsp;
+    <a href="#contribution-snake">snake</a> &nbsp;·&nbsp;
+    <a href="https://github.com/zh683?tab=repositories">all repos ↗</a>
   </samp>
 </p>
 
-<br />
+---
 
-Building **inspectable AI agent systems** — turning stochastic LLM workflows into structured pipelines with explicit contracts, deterministic boundaries, semantic QA, and human-in-the-loop feedback loops.
+### System Telemetry
 
-Mostly shipping in **Python** and **TypeScript**, with a strong bias toward local-first tooling, strict typing, and reproducible artifacts.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg" />
+    <img alt="Zeno neofetch terminal telemetry card" src="./assets/terminal-dark.svg" width="100%" />
+  </picture>
+</p>
 
 ---
 
-### Start Here
+### Featured Work
 
-- **[Narrascape](https://github.com/zh683/narrascape)** &nbsp;`Python` `TypeScript` `Docker` `v0.2.0-beta.1`<br />
-  Staged AI film-production pipeline replacing single-shot generation with an inspectable production graph: AI Director shot design, `director_contract.yaml` continuity locks, film-timeline assembly, visual semantic QA, and automated rework loops.
+<p align="center">
+  <a href="https://github.com/zh683/narrascape">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-narrascape-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/card-narrascape-light.svg" />
+      <img alt="Narrascape — Staged AI film-production pipeline" src="./assets/card-narrascape-dark.svg" width="49%" />
+    </picture>
+  </a>
+  <a href="https://github.com/zh683/Echoretro">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-echoretro-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/card-echoretro-light.svg" />
+      <img alt="EchoRetro — Plannotator-integrated retrospective workbench" src="./assets/card-echoretro-dark.svg" width="49%" />
+    </picture>
+  </a>
+</p>
 
-- **[EchoRetro](https://github.com/zh683/Echoretro)** &nbsp;`Python` `JavaScript` `SQLite` `MCP`<br />
-  Plannotator-integrated event retrospective workbench. Agents draft node-anchored surveys from approved plans while separating feedback into single-event **Plan Patches** and multi-evidence **KB Rules** promoted via human review and exposed over a read-only MCP bridge.
-
-- **[makefun-rle-decoder](https://github.com/zh683/makefun-rle-decoder)** &nbsp;`Python 3.13` `AI Agents`<br />
-  High-throughput run-length decoder engineered through an autonomous AI agent workflow for the `make.fun` coding bounty.
+<p align="center">
+  <a href="https://github.com/zh683/makefun-rle-decoder">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-rle-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/card-rle-light.svg" />
+      <img alt="makefun-rle-decoder — Fast Python 3.13 run-length decoder" src="./assets/card-rle-dark.svg" width="49%" />
+    </picture>
+  </a>
+  <a href="https://github.com/zh683?tab=repositories">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-principles-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/card-principles-light.svg" />
+      <img alt="How I Engineer — Systems principles" src="./assets/card-principles-dark.svg" width="49%" />
+    </picture>
+  </a>
+</p>
 
 ---
 
-### Engineering Focus
+### Tech Stack
 
-- **Contract-Driven Agent Pipelines** — Modeling creative direction, stage boundaries, and continuity constraints as versioned, inspectable artifacts instead of opaque prompt chains.
-- **Closed-Loop QA & Rework** — Pairing generative stages with automated structural/semantic assertions and bounded rework passes.
-- **Human-in-the-Loop Knowledge Systems** — Designing explicit review gates, provenance anchors, and scoped MCP interfaces so agents reuse verified knowledge rather than one-off noise.
-- **Reproducible Engineering** — Strict static typing (`mypy --strict`, Pydantic v2), branch-covered test suites, cross-OS CI, and minimal-dependency local runtimes.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py,ts,js,fastapi,sqlite,docker,git,githubactions,vscode,bash,html,css&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=py,ts,js,fastapi,sqlite,docker,git,githubactions,vscode,bash,html,css&theme=light" />
+    <img alt="Core Tech Stack Icons" src="https://skillicons.dev/icons?i=py,ts,js,fastapi,sqlite,docker,git,githubactions,vscode,bash,html,css&theme=dark" />
+  </picture>
+</p>
+
+<p align="center">
+  <img alt="Multi-Agent Pipelines" src="https://img.shields.io/badge/Multi--Agent_Pipelines-0d1117?style=for-the-badge&logo=probot&logoColor=58a6ff" />
+  <img alt="Model Context Protocol" src="https://img.shields.io/badge/MCP-0d1117?style=for-the-badge&logo=anthropic&logoColor=3fb950" />
+  <img alt="Pydantic v2" src="https://img.shields.io/badge/Pydantic_v2-0d1117?style=for-the-badge&logo=pydantic&logoColor=e92063" />
+  <img alt="FFmpeg" src="https://img.shields.io/badge/FFmpeg-0d1117?style=for-the-badge&logo=ffmpeg&logoColor=3fb950" />
+  <img alt="pytest" src="https://img.shields.io/badge/pytest-0d1117?style=for-the-badge&logo=pytest&logoColor=0a9edc" />
+  <img alt="Ruff" src="https://img.shields.io/badge/Ruff-0d1117?style=for-the-badge&logo=ruff&logoColor=d7ff64" />
+</p>
 
 ---
 
-### Stack
-
-| Domain | Core Tools & Technologies |
-| :--- | :--- |
-| **Languages** | `Python 3.10–3.13` · `TypeScript` · `JavaScript` · `SQL` |
-| **AI & Agents** | `Multi-Agent Pipelines` · `MCP` · `Pydantic v2` · `LLM QA & Eval` |
-| **Backend & Media** | `FastAPI` · `SQLite` · `Typer` · `Streamlit` · `FFmpeg` |
-| **Quality & Infra** | `pytest` · `mypy (strict)` · `Ruff` · `Docker` · `GitHub Actions` |
-
----
-
-### Recent Activity
+### Shipping Log
 
 <table>
 <tr>
@@ -88,6 +121,18 @@ Mostly shipping in **Python** and **TypeScript**, with a strong bias toward loca
 </tr>
 </table>
 
+---
+
+### Contribution Snake
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zh683/zh683/output/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/zh683/zh683/output/github-contribution-grid-snake.svg" />
+    <img alt="GitHub contribution grid snake animation" src="https://raw.githubusercontent.com/zh683/zh683/output/github-contribution-grid-snake-dark.svg" width="100%" />
+  </picture>
+</p>
+
 <p align="right">
-  <sub>Synced automatically via <a href=".github/workflows/update-readme.yml">GitHub Actions</a></sub>
+  <sub>Auto-generated daily via <a href=".github/workflows/update-readme.yml">telemetry sync</a> &amp; <a href=".github/workflows/snake.yml">contribution snake</a></sub>
 </p>
