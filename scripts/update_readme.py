@@ -76,7 +76,8 @@ def fetch_public_repos() -> list[dict[str, Any]]:
 def format_date(iso_ts: str | None) -> str:
     if not iso_ts:
         return ""
-    return iso_ts[:10]
+    # Use non-breaking hyphen (U+2011) so dates never split mid-token on narrow tables.
+    return iso_ts[:10].replace("-", "\u2011")
 
 
 def truncate(text: str, limit: int = 56) -> str:
@@ -94,10 +95,12 @@ def build_recent_repos_md(repos: list[dict[str, Any]]) -> str:
         lang = repo.get("language") or "Code"
         stars = repo.get("stargazers_count", 0)
         pushed = format_date(repo.get("pushed_at"))
-        meta = f"`{lang}`"
+        parts = [f"`{lang}`"]
         if stars > 0:
-            meta += f" · ★ {stars}"
-        lines.append(f"- [**{name}**]({url}) — {meta} · <sub>{pushed}</sub>")
+            parts.append(f"★ {stars}")
+        if pushed:
+            parts.append(f"updated {pushed}")
+        lines.append(f"- [**{name}**]({url})<br /><sub>{' · '.join(parts)}</sub>")
     return "\n".join(lines) if lines else "- _No public repositories yet._"
 
 

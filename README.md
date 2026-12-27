@@ -61,27 +61,27 @@ Mostly shipping in **Python** and **TypeScript**, with a strong bias toward loca
 
 <table>
 <tr>
-<td valign="top" width="50%">
+<td valign="top" width="42%">
 
 #### Active Repositories
 
 <!-- recent_repos starts -->
-- [**makefun-rle-decoder**](https://github.com/zh683/makefun-rle-decoder) — `Python` · <sub>2026-12-25</sub>
-- [**Echoretro**](https://github.com/zh683/Echoretro) — `Python` · ★ 1 · <sub>2026-12-11</sub>
-- [**narrascape**](https://github.com/zh683/narrascape) — `Python` · ★ 3 · <sub>2026-07-26</sub>
+- [**makefun-rle-decoder**](https://github.com/zh683/makefun-rle-decoder)<br /><sub>`Python` · updated 2026‑12‑25</sub>
+- [**Echoretro**](https://github.com/zh683/Echoretro)<br /><sub>`Python` · ★ 1 · updated 2026‑12‑11</sub>
+- [**narrascape**](https://github.com/zh683/narrascape)<br /><sub>`Python` · ★ 3 · updated 2026‑07‑26</sub>
 <!-- recent_repos ends -->
 
 </td>
-<td valign="top" width="50%">
+<td valign="top" width="58%">
 
 #### Latest Releases & Commits
 
 <!-- recent_activity starts -->
-- [`Echoretro`](https://github.com/zh683/Echoretro/commit/d0132a86e991a196dbc9fb1431ddcac628521568) 收紧项目知识检索并补访客重试与实操回归 · <sub>2026-12-11</sub>
-- [`Echoretro`](https://github.com/zh683/Echoretro/commit/7f3e11b62b59aed623c73cf506f2b49e78d283ce) 实现回声复盘 0.5–0.7 本地闭环候选 · <sub>2026-12-11</sub>
-- [`narrascape#6`](https://github.com/zh683/narrascape/pull/6) [codex] Harden Windows FFmpeg setup · <sub>2026-07-26</sub>
-- [`narrascape#5`](https://github.com/zh683/narrascape/pull/5) [codex] Strengthen the video quality pipeline · <sub>2026-07-26</sub>
-- **Release** [narrascape `v0.2.0-beta.1`](https://github.com/zh683/narrascape/releases/tag/v0.2.0-beta.1) · <sub>2026-07-11</sub>
+- [`Echoretro`](https://github.com/zh683/Echoretro/commit/d0132a86e991a196dbc9fb1431ddcac628521568) 收紧项目知识检索并补访客重试与实操回归 · <sub>2026‑12‑11</sub>
+- [`Echoretro`](https://github.com/zh683/Echoretro/commit/7f3e11b62b59aed623c73cf506f2b49e78d283ce) 实现回声复盘 0.5–0.7 本地闭环候选 · <sub>2026‑12‑11</sub>
+- [`narrascape#6`](https://github.com/zh683/narrascape/pull/6) [codex] Harden Windows FFmpeg setup · <sub>2026‑07‑26</sub>
+- [`narrascape#5`](https://github.com/zh683/narrascape/pull/5) [codex] Strengthen the video quality pipeline · <sub>2026‑07‑26</sub>
+- **Release** [narrascape `v0.2.0-beta.1`](https://github.com/zh683/narrascape/releases/tag/v0.2.0-beta.1) · <sub>2026‑07‑11</sub>
 <!-- recent_activity ends -->
 
 </td>
