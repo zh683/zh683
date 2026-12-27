@@ -97,14 +97,14 @@
   <text x="438" y="179" fill="#e6edf3" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">2.7 MB open-source  ·  3 public projects</text>
 
   <text x="316" y="202" fill="#ffa657" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600">Activity</text>
-  <text x="438" y="202" fill="#58a6ff" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">85 contributions  ·  74 commits  ·  6 PRs  ·  ★ 4</text>
+  <text x="438" y="202" fill="#58a6ff" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">86 contributions  ·  75 commits  ·  6 PRs  ·  ★ 4</text>
 
   <text x="316" y="229" fill="#ffa657" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600">Languages</text>
   <rect x="438" y="220" width="406" height="9" rx="4.5" fill="#21262d" />
   <g clip-path="url(#lang-clip)">
     <rect x="438.0" y="220" width="393.4" height="9" fill="#58a6ff" /><rect x="831.4" y="220" width="6.5" height="9" fill="#f1e05a" /><rect x="837.9" y="220" width="4.5" height="9" fill="#3178c6" /><rect x="842.4" y="220" width="2.0" height="9" fill="#a371f7" />
   </g>
-  <circle cx="442" cy="245" r="3.5" fill="#58a6ff" /><text x="451" y="249" fill="#8b949e" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">Python 96.9%</text><circle cx="552" cy="245" r="3.5" fill="#f1e05a" /><text x="561" y="249" fill="#8b949e" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">JavaScript 1.6%</text><circle cx="683" cy="245" r="3.5" fill="#3178c6" /><text x="692" y="249" fill="#8b949e" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">TypeScript 1.1%</text><circle cx="814" cy="245" r="3.5" fill="#a371f7" /><text x="823" y="249" fill="#8b949e" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">Other 0.4%</text>
+  <circle cx="441.5" cy="245" r="3.2" fill="#58a6ff" /><text x="449.5" y="248.5" fill="#8b949e" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.2">Python 96.9%</text><circle cx="535.9" cy="245" r="3.2" fill="#f1e05a" /><text x="543.9" y="248.5" fill="#8b949e" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.2">JavaScript 1.6%</text><circle cx="648.9" cy="245" r="3.2" fill="#3178c6" /><text x="656.9" y="248.5" fill="#8b949e" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.2">TypeScript 1.1%</text><circle cx="761.9" cy="245" r="3.2" fill="#a371f7" /><text x="769.9" y="248.5" fill="#8b949e" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.2">Other 0.4%</text>
 
   <line x1="316" y1="266" x2="844" y2="266" stroke="#21262d" stroke-width="1" />
   <rect x="316" y="280" width="24" height="11" rx="3" fill="#58a6ff" />
