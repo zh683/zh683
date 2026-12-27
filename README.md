@@ -73,9 +73,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py,ts,js,fastapi,sqlite,docker,git,githubactions,vscode,bash,html,css&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=py,ts,js,fastapi,sqlite,docker,git,githubactions,vscode,bash,html,css&theme=light" />
-    <img alt="Core Tech Stack Icons" src="https://skillicons.dev/icons?i=py,ts,js,fastapi,sqlite,docker,git,githubactions,vscode,bash,html,css&theme=dark" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py%2Cts%2Cjs%2Cfastapi%2Csqlite%2Cdocker%2Cgit%2Cgithubactions%2Cvscode%2Cbash%2Chtml%2Ccss&amp;theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=py%2Cts%2Cjs%2Cfastapi%2Csqlite%2Cdocker%2Cgit%2Cgithubactions%2Cvscode%2Cbash%2Chtml%2Ccss&amp;theme=light" />
+    <img alt="Core Tech Stack Icons" src="https://skillicons.dev/icons?i=py%2Cts%2Cjs%2Cfastapi%2Csqlite%2Cdocker%2Cgit%2Cgithubactions%2Cvscode%2Cbash%2Chtml%2Ccss&amp;theme=dark" />
   </picture>
 </p>
 

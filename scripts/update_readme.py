@@ -263,15 +263,15 @@ def render_terminal_svg(telemetry: dict[str, Any], dark: bool) -> str:
         cur_x += seg_w
 
     legend_items: list[str] = []
-    leg_x = 438
+    leg_x = 438.0
     for lname, pct, color in langs:
         draw_color = "#58a6ff" if (dark and lname == "Python") else color
         label = f"{lname} {pct:.1f}%"
         legend_items.append(
-            f'<circle cx="{leg_x + 4}" cy="245" r="3.5" fill="{draw_color}" />'
-            f'<text x="{leg_x + 13}" y="249" fill="{muted}" font-family="\'JetBrains Mono\', Consolas, monospace" font-size="11">{escape(label)}</text>'
+            f'<circle cx="{leg_x + 3.5:.1f}" cy="245" r="3.2" fill="{draw_color}" />'
+            f'<text x="{leg_x + 11.5:.1f}" y="248.5" fill="{muted}" font-family="\'JetBrains Mono\', Consolas, monospace" font-size="10.2">{escape(label)}</text>'
         )
-        leg_x += max(94, len(label) * 7 + 26)
+        leg_x += max(76.0, len(label) * 6.2 + 20.0)
 
     swatch_rects = "\n".join(
         f'  <rect x="{316 + i * 32}" y="280" width="24" height="11" rx="3" fill="{c}" />'
