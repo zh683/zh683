@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg" />
-    <img alt="Zeno (@zh683) — AI Agent &amp; Systems Engineer" src="./assets/banner-dark.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg?v=3" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg?v=3" />
+    <img alt="Zeno (@zh683) — AI Agent &amp; Systems Engineer" src="./assets/banner-dark.svg?v=3" width="100%" />
   </picture>
 </p>
 
@@ -23,9 +23,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg" />
-    <img alt="Zeno neofetch terminal telemetry card" src="./assets/terminal-dark.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg?v=3" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg?v=3" />
+    <img alt="Zeno sketchbook neofetch telemetry card" src="./assets/terminal-dark.svg?v=3" width="100%" />
   </picture>
 </p>
 
@@ -36,16 +36,16 @@
 <p align="center">
   <a href="https://github.com/zh683/narrascape">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-narrascape-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/card-narrascape-light.svg" />
-      <img alt="Narrascape — Staged AI film-production pipeline" src="./assets/card-narrascape-dark.svg" width="49%" />
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-narrascape-dark.svg?v=3" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/card-narrascape-light.svg?v=3" />
+      <img alt="Narrascape — Staged AI film-production pipeline" src="./assets/card-narrascape-dark.svg?v=3" width="49%" />
     </picture>
   </a>
   <a href="https://github.com/zh683/Echoretro">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-echoretro-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/card-echoretro-light.svg" />
-      <img alt="EchoRetro — Plannotator-integrated retrospective workbench" src="./assets/card-echoretro-dark.svg" width="49%" />
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-echoretro-dark.svg?v=3" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/card-echoretro-light.svg?v=3" />
+      <img alt="EchoRetro — Plannotator-integrated retrospective workbench" src="./assets/card-echoretro-dark.svg?v=3" width="49%" />
     </picture>
   </a>
 </p>
@@ -53,16 +53,16 @@
 <p align="center">
   <a href="https://github.com/zh683/makefun-rle-decoder">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-rle-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/card-rle-light.svg" />
-      <img alt="makefun-rle-decoder — Fast Python 3.13 run-length decoder" src="./assets/card-rle-dark.svg" width="49%" />
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-rle-dark.svg?v=3" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/card-rle-light.svg?v=3" />
+      <img alt="makefun-rle-decoder — Fast Python 3.13 run-length decoder" src="./assets/card-rle-dark.svg?v=3" width="49%" />
     </picture>
   </a>
   <a href="https://github.com/zh683?tab=repositories">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-principles-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/card-principles-light.svg" />
-      <img alt="How I Engineer — Systems principles" src="./assets/card-principles-dark.svg" width="49%" />
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-principles-dark.svg?v=3" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/card-principles-light.svg?v=3" />
+      <img alt="How I Engineer — Systems principles" src="./assets/card-principles-dark.svg?v=3" width="49%" />
     </picture>
   </a>
 </p>
@@ -72,20 +72,22 @@
 ### Tech Stack
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py%2Cts%2Cjs%2Cfastapi%2Csqlite%2Cdocker%2Cgit%2Cgithubactions%2Cvscode%2Cbash%2Chtml%2Ccss&amp;theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=py%2Cts%2Cjs%2Cfastapi%2Csqlite%2Cdocker%2Cgit%2Cgithubactions%2Cvscode%2Cbash%2Chtml%2Ccss&amp;theme=light" />
-    <img alt="Core Tech Stack Icons" src="https://skillicons.dev/icons?i=py%2Cts%2Cjs%2Cfastapi%2Csqlite%2Cdocker%2Cgit%2Cgithubactions%2Cvscode%2Cbash%2Chtml%2Ccss&amp;theme=dark" />
-  </picture>
+  <img alt="Python" src="https://img.shields.io/badge/Python-18181b?style=for-the-badge&amp;logo=python&amp;logoColor=fafafa" />
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-18181b?style=for-the-badge&amp;logo=typescript&amp;logoColor=fafafa" />
+  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-18181b?style=for-the-badge&amp;logo=javascript&amp;logoColor=fafafa" />
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-18181b?style=for-the-badge&amp;logo=fastapi&amp;logoColor=fafafa" />
+  <img alt="SQLite" src="https://img.shields.io/badge/SQLite-18181b?style=for-the-badge&amp;logo=sqlite&amp;logoColor=fafafa" />
+  <img alt="Docker" src="https://img.shields.io/badge/Docker-18181b?style=for-the-badge&amp;logo=docker&amp;logoColor=fafafa" />
+  <img alt="GitHub Actions" src="https://img.shields.io/badge/Actions-18181b?style=for-the-badge&amp;logo=githubactions&amp;logoColor=fafafa" />
 </p>
 
 <p align="center">
-  <img alt="Multi-Agent Pipelines" src="https://img.shields.io/badge/Multi--Agent_Pipelines-0d1117?style=for-the-badge&logo=probot&logoColor=58a6ff" />
-  <img alt="Model Context Protocol" src="https://img.shields.io/badge/MCP-0d1117?style=for-the-badge&logo=anthropic&logoColor=3fb950" />
-  <img alt="Pydantic v2" src="https://img.shields.io/badge/Pydantic_v2-0d1117?style=for-the-badge&logo=pydantic&logoColor=e92063" />
-  <img alt="FFmpeg" src="https://img.shields.io/badge/FFmpeg-0d1117?style=for-the-badge&logo=ffmpeg&logoColor=3fb950" />
-  <img alt="pytest" src="https://img.shields.io/badge/pytest-0d1117?style=for-the-badge&logo=pytest&logoColor=0a9edc" />
-  <img alt="Ruff" src="https://img.shields.io/badge/Ruff-0d1117?style=for-the-badge&logo=ruff&logoColor=d7ff64" />
+  <img alt="Multi-Agent Pipelines" src="https://img.shields.io/badge/Multi--Agent_Pipelines-fafafa?style=for-the-badge&amp;logo=probot&amp;logoColor=18181b" />
+  <img alt="Model Context Protocol" src="https://img.shields.io/badge/MCP-fafafa?style=for-the-badge&amp;logo=anthropic&amp;logoColor=18181b" />
+  <img alt="Pydantic v2" src="https://img.shields.io/badge/Pydantic_v2-fafafa?style=for-the-badge&amp;logo=pydantic&amp;logoColor=18181b" />
+  <img alt="FFmpeg" src="https://img.shields.io/badge/FFmpeg-fafafa?style=for-the-badge&amp;logo=ffmpeg&amp;logoColor=18181b" />
+  <img alt="pytest" src="https://img.shields.io/badge/pytest-fafafa?style=for-the-badge&amp;logo=pytest&amp;logoColor=18181b" />
+  <img alt="Ruff" src="https://img.shields.io/badge/Ruff-fafafa?style=for-the-badge&amp;logo=ruff&amp;logoColor=18181b" />
 </p>
 
 ---
@@ -127,9 +129,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zh683/zh683/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/zh683/zh683/output/github-contribution-grid-snake.svg" />
-    <img alt="GitHub contribution grid snake animation" src="https://raw.githubusercontent.com/zh683/zh683/output/github-contribution-grid-snake-dark.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zh683/zh683/output/github-contribution-grid-snake-dark.svg?v=3" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/zh683/zh683/output/github-contribution-grid-snake.svg?v=3" />
+    <img alt="Monochrome ink GitHub contribution grid snake animation" src="https://raw.githubusercontent.com/zh683/zh683/output/github-contribution-grid-snake-dark.svg?v=3" width="100%" />
   </picture>
 </p>
 

@@ -13,13 +13,13 @@ jobs:
   generate-snake:
     runs-on: ubuntu-latest
     steps:
-      - name: Generate dark & light contribution snake SVGs
+      - name: Generate monochrome ink dark & light contribution snake SVGs
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-contribution-grid-snake.svg?palette=github-light&color_snake=#0969da
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#58a6ff
+            dist/github-contribution-grid-snake.svg?color_snake=#18181b&color_dots=#f4f4f5,#d4d4d8,#a1a1aa,#52525b,#18181b
+            dist/github-contribution-grid-snake-dark.svg?color_snake=#fafafa&color_dots=#1c1e22,#3f3f46,#71717a,#a1a1aa,#fafafa
 
       - name: Publish SVGs to output branch
         env:
@@ -33,6 +33,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .
-          git commit -m "chore(snake): update contribution snake animation"
+          git commit -m "chore(snake): update monochrome ink contribution snake animation"
           git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git push --force origin output

@@ -1,9 +1,11 @@
-"""Dynamic GitHub Profile 2.0 Generator for Zeno (@zh683).
+"""Dynamic Monochrome Sketchbook GitHub Profile Generator for Zeno (@zh683).
 
-Uses only the Python standard library and GitHub REST + GraphQL APIs to:
-1. Render dark/light `neofetch` terminal telemetry SVGs (`assets/terminal-*.svg`)
-2. Render 2x2 dark/light Bento project showcase SVGs (`assets/card-*.svg`)
-3. Sync the live shipping log markers inside `README.md`
+Unified around the hand-drawn monochrome melting-blob-bear avatar aesthetic:
+1. Renders dark/light sketchbook `neofetch` terminal SVGs (`assets/terminal-*.svg`)
+   featuring the hand-drawn melting bear mascot + live GraphQL telemetry.
+2. Renders 2x2 monochrome ink-and-paper Bento project cards (`assets/card-*.svg`)
+   with tactile offset shadows, hand-drawn line-art icons, and live stars.
+3. Syncs the live shipping log markers inside `README.md`.
 """
 
 from __future__ import annotations
@@ -136,7 +138,6 @@ def fetch_telemetry(repos: list[dict[str, Any]]) -> dict[str, Any]:
     user = data.get("user") or {}
 
     lang_bytes: dict[str, int] = {}
-    lang_colors: dict[str, str] = {}
     total_stars = sum(r.get("stargazers_count", 0) for r in repos)
     total_forks = sum(r.get("forks_count", 0) for r in repos)
 
@@ -150,8 +151,6 @@ def fetch_telemetry(repos: list[dict[str, Any]]) -> dict[str, Any]:
             for edge in (node.get("languages") or {}).get("edges") or []:
                 lname = edge["node"]["name"]
                 lang_bytes[lname] = lang_bytes.get(lname, 0) + int(edge["size"])
-                if edge["node"].get("color"):
-                    lang_colors[lname] = edge["node"]["color"]
     else:
         for r in repos:
             langs = gh_get(f"/repos/{USERNAME}/{r['name']}/languages")
@@ -161,24 +160,15 @@ def fetch_telemetry(repos: list[dict[str, Any]]) -> dict[str, Any]:
 
     total_bytes = sum(lang_bytes.values()) or 1
     sorted_langs = sorted(lang_bytes.items(), key=lambda kv: kv[1], reverse=True)
-    top_langs: list[tuple[str, float, str]] = []
-    default_colors = {
-        "Python": "#3572A5",
-        "JavaScript": "#f1e05a",
-        "TypeScript": "#3178c6",
-        "CSS": "#663399",
-        "HTML": "#e34c26",
-        "Dockerfile": "#384d54",
-    }
+    top_langs: list[tuple[str, float]] = []
     used_pct = 0.0
     for lname, sz in sorted_langs[:3]:
         pct = round((sz / total_bytes) * 100.0, 1)
         used_pct += pct
-        color = lang_colors.get(lname) or default_colors.get(lname, "#8b949e")
-        top_langs.append((lname, pct, color))
+        top_langs.append((lname, pct))
     if len(sorted_langs) > 3:
         rem = round(max(0.1, 100.0 - used_pct), 1)
-        top_langs.append(("Other", rem, "#a371f7"))
+        top_langs.append(("Other", rem))
 
     contrib = user.get("contributionsCollection") or {}
     cal = contrib.get("contributionCalendar") or {}
@@ -210,76 +200,80 @@ def truncate(text: str, limit: int = 56) -> str:
 
 def render_terminal_svg(telemetry: dict[str, Any], dark: bool) -> str:
     if dark:
-        bg = "#0d1117"
-        chrome_bg = "#161b22"
-        border = "#30363d"
-        divider = "#21262d"
-        fg = "#e6edf3"
-        muted = "#8b949e"
-        key_c = "#ffa657"
-        cyan = "#58a6ff"
-        green = "#3fb950"
-        purple = "#a371f7"
-        cat_fill = "#161b22"
-        cat_stroke = "#3b434d"
-        visor_fill = "#38bdf8"
-        bar_bg = "#21262d"
-        swatches = ["#58a6ff", "#3fb950", "#a371f7", "#f0883e", "#79c0ff", "#56d364", "#d2a8ff", "#ffa657"]
+        shadow = "#27272a"
+        bg = "#121316"
+        chrome_bg = "#18191d"
+        border = "#d4d4d8"
+        border_op = "0.68"
+        divider = "#3f3f46"
+        fg = "#fafafa"
+        fg_soft = "#e4e4e7"
+        muted = "#a1a1aa"
+        key_c = "#fafafa"
+        bar_bg = "#27272a"
+        lang_tones = ["#fafafa", "#a1a1aa", "#71717a", "#52525b"]
+        swatches = ["#fafafa", "#e4e4e7", "#d4d4d8", "#a1a1aa", "#71717a", "#52525b", "#3f3f46", "#27272a"]
+        dot_color = "#e4e4e7"
+        dot_op = "0.10"
+        bubble_fill = "#1c1e22"
+        bubble_stroke = "#71717a"
     else:
+        shadow = "#18181b"
         bg = "#ffffff"
-        chrome_bg = "#f6f8fa"
-        border = "#d0d7de"
-        divider = "#eaeef2"
-        fg = "#1f2328"
-        muted = "#57606a"
-        key_c = "#bc4c00"
-        cyan = "#0969da"
-        green = "#1a7f37"
-        purple = "#8250df"
-        cat_fill = "#1f2328"
-        cat_stroke = "#32383f"
-        visor_fill = "#0ea5e9"
-        bar_bg = "#eaeef2"
-        swatches = ["#0969da", "#1a7f37", "#8250df", "#bc4c00", "#218bff", "#2da44e", "#a475f9", "#fb8f44"]
+        chrome_bg = "#f4f4f5"
+        border = "#18181b"
+        border_op = "1"
+        divider = "#d4d4d8"
+        fg = "#18181b"
+        fg_soft = "#27272a"
+        muted = "#71717a"
+        key_c = "#18181b"
+        bar_bg = "#e4e4e7"
+        lang_tones = ["#18181b", "#52525b", "#71717a", "#a1a1aa"]
+        swatches = ["#18181b", "#27272a", "#3f3f46", "#52525b", "#71717a", "#a1a1aa", "#d4d4d8", "#f4f4f5"]
+        dot_color = "#18181b"
+        dot_op = "0.09"
+        bubble_fill = "#fafafa"
+        bubble_stroke = "#18181b"
 
-    # Build proportional language bar segments (width = 406px)
-    bar_x = 438.0
+    # Build monochrome tonal language bar segments (width = 406px)
+    bar_x = 436.0
     bar_w = 406.0
-    langs = telemetry["top_langs"] or [("Python", 100.0, "#3572A5")]
+    langs = telemetry["top_langs"] or [("Python", 100.0)]
     bar_rects: list[str] = []
     cur_x = bar_x
-    total_pct = sum(p for _, p, _ in langs) or 100.0
-    for idx, (lname, pct, color) in enumerate(langs):
+    total_pct = sum(p for _, p in langs) or 100.0
+    for idx, (lname, pct) in enumerate(langs):
         seg_w = (pct / total_pct) * bar_w
         if idx == len(langs) - 1:
             seg_w = max(2.0, bar_x + bar_w - cur_x)
         else:
-            seg_w = max(4.0, seg_w)
-        # Brighter Python blue on dark mode for crisp legibility
-        draw_color = "#58a6ff" if (dark and lname == "Python") else color
+            seg_w = max(5.0, seg_w)
+        tone = lang_tones[min(idx, len(lang_tones) - 1)]
         bar_rects.append(
-            f'<rect x="{cur_x:.1f}" y="220" width="{seg_w:.1f}" height="9" fill="{draw_color}" />'
+            f'<rect x="{cur_x:.1f}" y="220" width="{seg_w:.1f}" height="9" fill="{tone}" />'
         )
         cur_x += seg_w
 
+    # Compact legend guaranteed to fit well inside x=842
     legend_items: list[str] = []
-    leg_x = 438.0
-    for lname, pct, color in langs:
-        draw_color = "#58a6ff" if (dark and lname == "Python") else color
+    leg_x = 436.0
+    for idx, (lname, pct) in enumerate(langs):
+        tone = lang_tones[min(idx, len(lang_tones) - 1)]
         label = f"{lname} {pct:.1f}%"
         legend_items.append(
-            f'<circle cx="{leg_x + 3.5:.1f}" cy="245" r="3.2" fill="{draw_color}" />'
+            f'<circle cx="{leg_x + 3.5:.1f}" cy="245" r="3.2" fill="{tone}" stroke="{border}" stroke-opacity="0.35" stroke-width="0.6" />'
             f'<text x="{leg_x + 11.5:.1f}" y="248.5" fill="{muted}" font-family="\'JetBrains Mono\', Consolas, monospace" font-size="10.2">{escape(label)}</text>'
         )
-        leg_x += max(76.0, len(label) * 6.2 + 20.0)
+        leg_x += max(74.0, len(label) * 6.2 + 20.0)
 
     swatch_rects = "\n".join(
-        f'  <rect x="{316 + i * 32}" y="280" width="24" height="11" rx="3" fill="{c}" />'
+        f'  <rect x="{316 + i * 32}" y="280" width="24" height="11" rx="3" fill="{c}" stroke="{border}" stroke-opacity="0.3" stroke-width="0.8" />'
         for i, c in enumerate(swatches)
     )
 
     mb_str = f"{telemetry['total_mb']:.1f} MB"
-    repo_str = f"{telemetry['repo_count']} public projects"
+    repo_str = f"{telemetry['repo_count']} public repos"
     act_parts = []
     if telemetry["contributions"] > 0:
         act_parts.append(f"{telemetry['contributions']} contributions")
@@ -290,132 +284,119 @@ def render_terminal_svg(telemetry: dict[str, Any], dark: bool) -> str:
     act_parts.append(f"★ {telemetry['stars']}")
     activity_str = "  ·  ".join(act_parts)
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="320" viewBox="0 0 880 320" role="img" aria-label="{escape(DISPLAY_NAME)} terminal telemetry card">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="324" viewBox="0 0 880 324" role="img" aria-label="{escape(DISPLAY_NAME)} sketchbook telemetry card">
   <defs>
-    <radialGradient id="cat-aura" cx="50%" cy="46%" r="52%">
-      <stop offset="0%" stop-color="{cyan}" stop-opacity="0.22" />
-      <stop offset="65%" stop-color="{cyan}" stop-opacity="0.05" />
-      <stop offset="100%" stop-color="{cyan}" stop-opacity="0" />
-    </radialGradient>
-    <linearGradient id="visor-grad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="{visor_fill}" stop-opacity="0.88" />
-      <stop offset="100%" stop-color="{cyan}" stop-opacity="0.52" />
-    </linearGradient>
+    <pattern id="tdots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.85" fill="{dot_color}" fill-opacity="{dot_op}" />
+    </pattern>
     <clipPath id="win-clip">
-      <rect x="1" y="1" width="878" height="318" rx="14" />
+      <rect x="2" y="2" width="872" height="316" rx="14" />
     </clipPath>
     <clipPath id="lang-clip">
-      <rect x="438" y="220" width="406" height="9" rx="4.5" />
+      <rect x="436" y="220" width="406" height="9" rx="4.5" />
     </clipPath>
     <style>
-      @keyframes ledPulse {{
-        0%, 100% {{ opacity: 1; }}
-        50% {{ opacity: 0.35; }}
+      @keyframes squishBear {{
+        0%, 100% {{ transform: scale(1, 1) translateY(0px); }}
+        50% {{ transform: scale(1.035, 0.955) translateY(1.5px); }}
       }}
-      @keyframes visorGlow {{
-        0%, 100% {{ opacity: 0.85; }}
-        50% {{ opacity: 1; }}
+      @keyframes bobBubble {{
+        0%, 100% {{ transform: translateY(0px); }}
+        50% {{ transform: translateY(-2.5px); }}
       }}
-      .led {{ animation: ledPulse 2s ease-in-out infinite; }}
-      .visor {{ animation: visorGlow 3.2s ease-in-out infinite; }}
+      .bear-mascot {{ transform-box: fill-box; transform-origin: center bottom; animation: squishBear 3.8s ease-in-out infinite; }}
+      .thought {{ animation: bobBubble 3.2s ease-in-out infinite; }}
     </style>
   </defs>
 
+  <!-- Tactile Offset Shadow -->
+  <rect x="6" y="6" width="872" height="316" rx="14" fill="{shadow}" />
   <g clip-path="url(#win-clip)">
-    <rect x="1" y="1" width="878" height="318" fill="{bg}" />
-    <!-- Terminal Chrome Bar -->
-    <rect x="1" y="1" width="878" height="38" fill="{chrome_bg}" />
-    <line x1="1" y1="39" x2="879" y2="39" stroke="{divider}" stroke-width="1" />
+    <rect x="2" y="2" width="872" height="316" fill="{bg}" />
+    <rect x="2" y="2" width="872" height="316" fill="url(#tdots)" />
+    <rect x="2" y="2" width="872" height="38" fill="{chrome_bg}" />
+    <line x1="2" y1="40" x2="874" y2="40" stroke="{divider}" stroke-width="1.2" />
   </g>
-  <rect x="1" y="1" width="878" height="318" rx="14" fill="none" stroke="{border}" stroke-width="1" />
+  <rect x="2" y="2" width="872" height="316" rx="14" fill="none" stroke="{border}" stroke-opacity="{border_op}" stroke-width="1.6" />
 
-  <!-- macOS Traffic Lights -->
-  <circle cx="24" cy="20" r="5.5" fill="#ff5f56" />
-  <circle cx="42" cy="20" r="5.5" fill="#ffbd2e" />
-  <circle cx="60" cy="20" r="5.5" fill="#27c93f" />
-  <text x="440" y="24" text-anchor="middle" fill="{muted}" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="11.5">{escape(DISPLAY_NAME.lower())}@{escape(USERNAME)} — neofetch --ai-systems</text>
+  <!-- Minimalist Monochrome Window Controls -->
+  <circle cx="24" cy="21" r="4.8" fill="none" stroke="{muted}" stroke-width="1.3" />
+  <circle cx="40" cy="21" r="4.8" fill="none" stroke="{muted}" stroke-width="1.3" />
+  <circle cx="56" cy="21" r="4.8" fill="{fg}" />
+  <text x="440" y="25" text-anchor="middle" fill="{muted}" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="11.5">{escape(DISPLAY_NAME.lower())}@{escape(USERNAME)} — neofetch --sketchbook</text>
 
-  <!-- Left Panel: Cyber-Cat Emblem echoing the obsidian cyber-cat avatar -->
-  <circle cx="148" cy="156" r="88" fill="url(#cat-aura)" />
-  <circle cx="148" cy="156" r="72" fill="none" stroke="{cyan}" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="3 4" />
-
-  <!-- Cyber-Cat Vector Silhouette -->
-  <g transform="translate(148, 152)">
-    <!-- Shoulders / Body -->
-    <path d="M -34 62 C -34 40 -22 30 0 30 C 22 30 34 40 34 62 Z" fill="{cat_fill}" stroke="{cat_stroke}" stroke-width="1.5" />
-    <!-- Collar + Emerald LED -->
-    <rect x="-24" y="25" width="48" height="9" rx="4.5" fill="{chrome_bg}" stroke="{cat_stroke}" stroke-width="1.2" />
-    <circle cx="10" cy="29.5" r="5" fill="{green}" fill-opacity="0.28" class="led" />
-    <circle cx="10" cy="29.5" r="2.3" fill="{green}" class="led" />
-    <!-- Head & Pointed Ears -->
-    <path d="M -36 -18 L -42 -58 L -14 -36 C -5 -39 5 -39 14 -36 L 42 -58 L 36 -18 C 43 -8 43 8 34 18 C 24 27 -24 27 -34 18 C -43 8 -43 -8 -36 -18 Z" fill="{cat_fill}" stroke="{cat_stroke}" stroke-width="1.6" />
-    <!-- Inner Ears -->
-    <polygon points="-33,-24 -36,-47 -19,-33" fill="{cyan}" fill-opacity="0.16" />
-    <polygon points="33,-24 36,-47 19,-33" fill="{cyan}" fill-opacity="0.16" />
-    <!-- Translucent Cyan Smart Visor -->
-    <path d="M -42 -11 L 42 -11 L 39 2 C 35 11 16 11 6 5 L 0 2 L -6 5 C -16 11 -35 11 -39 2 Z" fill="url(#visor-grad)" stroke="#7dd3fc" stroke-width="1.2" class="visor" />
-    <!-- Code-line Visor Reflections -->
-    <line x1="-29" y1="-4" x2="-15" y2="-4" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.8" stroke-linecap="round" />
-    <line x1="-29" y1="1" x2="-21" y2="1" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round" />
-    <line x1="17" y1="-4" x2="29" y2="-4" stroke="#ffffff" stroke-opacity="0.78" stroke-width="1.8" stroke-linecap="round" />
-    <!-- Minimalist Mouth Accent -->
-    <path d="M -5 14 Q 0 18 5 14" fill="none" stroke="{muted}" stroke-width="1.3" stroke-linecap="round" />
+  <!-- Left Panel: Hand-Drawn Melting Blob Bear Mascot + Thought Doodle -->
+  <g class="thought">
+    <rect x="80" y="68" width="136" height="28" rx="14" fill="{bubble_fill}" stroke="{bubble_stroke}" stroke-width="1.2" />
+    <text x="148" y="86" text-anchor="middle" fill="{fg_soft}" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">zZz... qa passed</text>
+    <circle cx="132" cy="105" r="3" fill="{bubble_fill}" stroke="{bubble_stroke}" stroke-width="1.1" />
+    <circle cx="126" cy="114" r="2" fill="{bubble_fill}" stroke="{bubble_stroke}" stroke-width="1.1" />
   </g>
 
-  <text x="148" y="258" text-anchor="middle" fill="{fg}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.2">{escape(DISPLAY_NAME.upper())} // @{escape(USERNAME)}</text>
-  <text x="148" y="278" text-anchor="middle" fill="{green}" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">● online · shipping agents</text>
+  <!-- Melting Bear Sticker (scaled comfortably inside left panel) -->
+  <g class="bear-mascot" transform="translate(148, 174) scale(1.42)">
+    <path d="M -52 14 C -54 5 -46 -4 -37 -7 C -41 -16 -30 -24 -20 -17 C -10 -22 3 -23 11 -21 C 15 -31 28 -29 29 -17 C 41 -13 55 -5 62 7 C 66 13 61 18 52 18 C 30 19 -34 20 -48 18 C -51 17 -52 16 -52 14 Z" fill="#ffffff" stroke="#18181b" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="-13" cy="-2" r="2.2" fill="#18181b" />
+    <circle cx="12" cy="-5" r="2.2" fill="#18181b" />
+    <ellipse cx="0" cy="4" rx="7" ry="3.4" transform="rotate(-8 0 4)" fill="#ffffff" stroke="#18181b" stroke-width="2.2" />
+    <path d="M -21 -2 Q -12 3 -6 10" fill="none" stroke="#18181b" stroke-width="2.4" stroke-linecap="round" />
+  </g>
+  <!-- Subtle hand-drawn ground doodle line -->
+  <path d="M 56 212 Q 148 208 240 213" fill="none" stroke="{divider}" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="6 4" />
 
-  <!-- Vertical Divider -->
-  <line x1="290" y1="58" x2="290" y2="298" stroke="{divider}" stroke-width="1" />
+  <text x="148" y="256" text-anchor="middle" fill="{fg}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.2">{escape(DISPLAY_NAME.upper())} // @{escape(USERNAME)}</text>
+  <text x="148" y="276" text-anchor="middle" fill="{muted}" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">● chill mode · high signal</text>
+
+  <!-- Vertical Sketch Divider -->
+  <line x1="290" y1="58" x2="290" y2="298" stroke="{divider}" stroke-width="1.2" stroke-dasharray="4 4" />
 
   <!-- Right Panel: Live System Telemetry -->
   <text x="316" y="74" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="14" font-weight="700">
-    <tspan fill="{cyan}">{escape(DISPLAY_NAME.lower())}</tspan><tspan fill="{muted}">@</tspan><tspan fill="{green}">github</tspan>
+    <tspan fill="{fg}">{escape(DISPLAY_NAME.lower())}</tspan><tspan fill="{muted}">@</tspan><tspan fill="{fg}">github</tspan>
   </text>
-  <text x="844" y="74" text-anchor="end" fill="{muted}" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">kernel: agentic-systems</text>
-  <line x1="316" y1="86" x2="844" y2="86" stroke="{divider}" stroke-width="1" />
+  <text x="842" y="74" text-anchor="end" fill="{muted}" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">edition: ink-sketchbook</text>
+  <line x1="316" y1="86" x2="842" y2="86" stroke="{divider}" stroke-width="1" />
 
-  <!-- Key / Value Table -->
-  <text x="316" y="110" fill="{key_c}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600">Role</text>
-  <text x="438" y="110" fill="{fg}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">AI Agent &amp; Systems Engineer</text>
+  <text x="316" y="110" fill="{key_c}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700">Role</text>
+  <text x="436" y="110" fill="{fg_soft}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">AI Agent &amp; Systems Engineer</text>
 
-  <text x="316" y="133" fill="{key_c}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600">Focus</text>
-  <text x="438" y="133" fill="{fg}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">Multi-Agent Pipelines · Contracts · QA Loops · MCP</text>
+  <text x="316" y="133" fill="{key_c}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700">Focus</text>
+  <text x="436" y="133" fill="{fg_soft}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">Multi-Agent Pipelines · Contracts · QA · MCP</text>
 
-  <text x="316" y="156" fill="{key_c}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600">Flagship</text>
-  <text x="438" y="156" fill="{fg}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">Narrascape (v0.2.0-beta.1) · EchoRetro</text>
+  <text x="316" y="156" fill="{key_c}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700">Flagship</text>
+  <text x="436" y="156" fill="{fg_soft}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">Narrascape (v0.2.0-beta.1) · EchoRetro</text>
 
-  <text x="316" y="179" fill="{key_c}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600">Codebase</text>
-  <text x="438" y="179" fill="{fg}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">{escape(mb_str)} open-source  ·  {escape(repo_str)}</text>
+  <text x="316" y="179" fill="{key_c}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700">Codebase</text>
+  <text x="436" y="179" fill="{fg_soft}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">{escape(mb_str)} open-source  ·  {escape(repo_str)}</text>
 
-  <text x="316" y="202" fill="{key_c}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600">Activity</text>
-  <text x="438" y="202" fill="{cyan}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">{escape(activity_str)}</text>
+  <text x="316" y="202" fill="{key_c}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700">Activity</text>
+  <text x="436" y="202" fill="{fg}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600">{escape(activity_str)}</text>
 
-  <text x="316" y="229" fill="{key_c}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600">Languages</text>
-  <rect x="438" y="220" width="406" height="9" rx="4.5" fill="{bar_bg}" />
+  <text x="316" y="229" fill="{key_c}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700">Languages</text>
+  <rect x="436" y="220" width="406" height="9" rx="4.5" fill="{bar_bg}" />
   <g clip-path="url(#lang-clip)">
     {"".join(bar_rects)}
   </g>
   {"".join(legend_items)}
 
-  <line x1="316" y1="266" x2="844" y2="266" stroke="{divider}" stroke-width="1" />
+  <line x1="316" y1="266" x2="842" y2="266" stroke="{divider}" stroke-width="1" />
 {swatch_rects}
-  <text x="844" y="290" text-anchor="end" fill="{purple}" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">synced daily via Actions</text>
+  <text x="842" y="290" text-anchor="end" fill="{muted}" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">synced daily via Actions</text>
 </svg>
 """
 
 
 def _render_pills(tags: list[str], dark: bool) -> str:
-    pill_bg = "#161b22" if dark else "#f3f6fa"
-    pill_border = "#30363d" if dark else "#d0d7de"
-    pill_fg = "#c9d1d9" if dark else "#24292f"
+    pill_bg = "#1c1e22" if dark else "#f4f4f5"
+    pill_border = "#52525b" if dark else "#18181b"
+    pill_fg = "#e4e4e7" if dark else "#18181b"
     parts: list[str] = []
     x = 22
     for tag in tags:
         w = max(46, len(tag) * 7 + 18)
         parts.append(
-            f'<rect x="{x}" y="148" width="{w}" height="22" rx="6" fill="{pill_bg}" stroke="{pill_border}" stroke-width="1" />'
-            f'<text x="{x + w / 2:.1f}" y="163" text-anchor="middle" fill="{pill_fg}" font-family="\'JetBrains Mono\', Consolas, monospace" font-size="10.5">{escape(tag)}</text>'
+            f'<rect x="{x}" y="148" width="{w}" height="22" rx="6" fill="{pill_bg}" stroke="{pill_border}" stroke-opacity="0.7" stroke-width="1" />'
+            f'<text x="{x + w / 2:.1f}" y="162.5" text-anchor="middle" fill="{pill_fg}" font-family="\'JetBrains Mono\', Consolas, monospace" font-size="10.5">{escape(tag)}</text>'
         )
         x += w + 8
     return "\n  ".join(parts)
@@ -423,31 +404,37 @@ def _render_pills(tags: list[str], dark: bool) -> str:
 
 def render_bento_card_svg(
     *,
+    index_num: str,
     title: str,
     subtitle: str,
     badge: str,
     body_lines: list[str],
     tags: list[str],
-    accent_from: str,
-    accent_to: str,
     icon_svg: str,
     dark: bool,
     numbered_rows: list[tuple[str, str]] | None = None,
 ) -> str:
-    bg = "#0d1117" if dark else "#ffffff"
-    bg2 = "#111722" if dark else "#f8fafc"
-    border = "#30363d" if dark else "#d0d7de"
-    fg = "#f0f6fc" if dark else "#1f2328"
-    body_c = "#9da7b3" if dark else "#4b5563"
-    muted = "#8b949e" if dark else "#57606a"
-    badge_bg = "#161b22" if dark else "#f3f6fa"
+    shadow = "#27272a" if dark else "#18181b"
+    bg = "#121316" if dark else "#ffffff"
+    border = "#d4d4d8" if dark else "#18181b"
+    border_op = "0.68" if dark else "1"
+    fg = "#fafafa" if dark else "#18181b"
+    body_c = "#a1a1aa" if dark else "#52525b"
+    muted = "#a1a1aa" if dark else "#71717a"
+    icon_bg = "#1c1e22" if dark else "#f4f4f5"
+    badge_bg = "#fafafa" if dark else "#18181b"
+    badge_fg = "#121316" if dark else "#ffffff"
+    dot_c = "#e4e4e7" if dark else "#18181b"
+    dot_op = "0.09" if dark else "0.08"
+    divider = "#27272a" if dark else "#e4e4e7"
+
     badge_w = max(62, len(badge) * 7 + 20)
-    badge_x = 408 - badge_w
+    badge_x = 404 - badge_w
 
     if numbered_rows:
         body_svg = "\n  ".join(
             f'<text x="24" y="{88 + idx * 22}" font-family="\'JetBrains Mono\', Consolas, monospace" font-size="11.5">'
-            f'<tspan fill="{accent_from}" font-weight="700">{escape(num)}</tspan>'
+            f'<tspan fill="{fg}" font-weight="700">{escape(num)}</tspan>'
             f'<tspan fill="{body_c}" dx="10" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Helvetica, Arial, sans-serif" font-size="12">{escape(txt)}</tspan>'
             f"</text>"
             for idx, (num, txt) in enumerate(numbered_rows)
@@ -459,52 +446,45 @@ def render_bento_card_svg(
         )
 
     pills_svg = _render_pills(tags, dark)
-    glow_opacity = "0.14" if dark else "0.09"
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="430" height="192" viewBox="0 0 430 192" role="img" aria-label="{escape(title)}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="430" height="196" viewBox="0 0 430 196" role="img" aria-label="{escape(title)}">
   <defs>
-    <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="{bg}" />
-      <stop offset="100%" stop-color="{bg2}" />
-    </linearGradient>
-    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{accent_from}" />
-      <stop offset="100%" stop-color="{accent_to}" />
-    </linearGradient>
-    <radialGradient id="cglow" cx="12%" cy="14%" r="58%">
-      <stop offset="0%" stop-color="{accent_from}" stop-opacity="{glow_opacity}" />
-      <stop offset="100%" stop-color="{accent_from}" stop-opacity="0" />
-    </radialGradient>
+    <pattern id="cdots" x="0" y="0" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="{dot_c}" fill-opacity="{dot_op}" />
+    </pattern>
     <clipPath id="cclip">
-      <rect x="1" y="1" width="428" height="190" rx="14" />
+      <rect x="2" y="2" width="422" height="188" rx="14" />
     </clipPath>
   </defs>
 
+  <!-- Tactile Sketchbook Offset Shadow -->
+  <rect x="6" y="6" width="422" height="188" rx="14" fill="{shadow}" />
   <g clip-path="url(#cclip)">
-    <rect x="1" y="1" width="428" height="190" fill="url(#cbg)" />
-    <rect x="1" y="1" width="428" height="190" fill="url(#cglow)" />
-    <rect x="1" y="1" width="428" height="3" fill="url(#bar)" />
+    <rect x="2" y="2" width="422" height="188" fill="{bg}" />
+    <rect x="2" y="2" width="422" height="188" fill="url(#cdots)" />
   </g>
-  <rect x="1" y="1" width="428" height="190" rx="14" fill="none" stroke="{border}" stroke-width="1" />
+  <rect x="2" y="2" width="422" height="188" rx="14" fill="none" stroke="{border}" stroke-opacity="{border_op}" stroke-width="1.6" />
 
-  <!-- Icon Tile -->
-  <rect x="22" y="22" width="36" height="36" rx="9" fill="{accent_from}" fill-opacity="0.14" stroke="{accent_from}" stroke-opacity="0.45" stroke-width="1" />
+  <!-- Line-Art Icon Tile -->
+  <rect x="22" y="22" width="36" height="36" rx="9" fill="{icon_bg}" stroke="{border}" stroke-opacity="{border_op}" stroke-width="1.3" />
   {icon_svg}
 
   <!-- Title & Subtitle -->
   <text x="68" y="38" fill="{fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700">{escape(title)}</text>
-  <text x="68" y="54" fill="{muted}" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">{escape(subtitle)}</text>
+  <text x="68" y="54" fill="{muted}" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">{escape(index_num)} · {escape(subtitle)}</text>
 
-  <!-- Top-Right Badge -->
-  <rect x="{badge_x}" y="24" width="{badge_w}" height="22" rx="11" fill="{badge_bg}" stroke="{accent_from}" stroke-opacity="0.5" stroke-width="1" />
-  <text x="{badge_x + badge_w / 2:.1f}" y="38.5" text-anchor="middle" fill="{accent_from}" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="600">{escape(badge)}</text>
+  <!-- Crisp High-Contrast Ink Badge -->
+  <rect x="{badge_x}" y="24" width="{badge_w}" height="22" rx="11" fill="{badge_bg}" />
+  <text x="{badge_x + badge_w / 2:.1f}" y="38.5" text-anchor="middle" fill="{badge_fg}" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700">{escape(badge)}</text>
+
+  <line x1="22" y1="68" x2="404" y2="68" stroke="{divider}" stroke-width="1" stroke-dasharray="3 3" />
 
   <!-- Body -->
   {body_svg}
 
   <!-- Footer Pills & Arrow -->
   {pills_svg}
-  <text x="406" y="164" text-anchor="end" fill="{muted}" font-family="'JetBrains Mono', Consolas, monospace" font-size="14">↗</text>
+  <text x="404" y="164" text-anchor="end" fill="{fg}" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" font-weight="700">↗</text>
 </svg>
 """
 
@@ -513,12 +493,10 @@ def generate_all_svgs(repos: list[dict[str, Any]], telemetry: dict[str, Any]) ->
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     repo_map = {r["name"].lower(): r for r in repos}
 
-    # 1. Terminal neofetch cards
     for dark, suffix in ((True, "dark"), (False, "light")):
         svg = render_terminal_svg(telemetry, dark=dark)
         (ASSETS_DIR / f"terminal-{suffix}.svg").write_text(svg, encoding="utf-8", newline="\n")
 
-    # 2. Bento cards
     narra = repo_map.get("narrascape", {})
     narra_stars = narra.get("stargazers_count", 0)
     narra_forks = narra.get("forks_count", 0)
@@ -536,6 +514,7 @@ def generate_all_svgs(repos: list[dict[str, Any]], telemetry: dict[str, Any]) ->
         (
             "card-narrascape",
             dict(
+                index_num="01",
                 title="Narrascape",
                 subtitle="ai-film-pipeline · v0.2.0-beta.1",
                 badge=narra_badge,
@@ -545,13 +524,11 @@ def generate_all_svgs(repos: list[dict[str, Any]], telemetry: dict[str, Any]) ->
                     "visual semantic QA, and automated rework loops.",
                 ],
                 tags=["Python", "TypeScript", "Docker", "FFmpeg"],
-                accent_from="#58a6ff",
-                accent_to="#818cf8",
                 icon_svg=(
-                    '<g stroke="#58a6ff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">'
+                    '<g stroke="__INK__" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">'
                     '<rect x="30" y="31" width="20" height="18" rx="3" />'
                     '<line x1="30" y1="36" x2="50" y2="36" />'
-                    '<polygon points="38,40 44,43 38,46" fill="#58a6ff" stroke="none" />'
+                    '<polygon points="38,40 44,43 38,46" fill="__INK__" stroke="none" />'
                     "</g>"
                 ),
             ),
@@ -559,8 +536,9 @@ def generate_all_svgs(repos: list[dict[str, Any]], telemetry: dict[str, Any]) ->
         (
             "card-echoretro",
             dict(
+                index_num="02",
                 title="EchoRetro",
-                subtitle="plannotator · dual-track retrospective",
+                subtitle="plannotator · dual-track retro",
                 badge=echo_badge,
                 body_lines=[
                     "AI-assisted event retrospective workbench separating",
@@ -568,13 +546,11 @@ def generate_all_svgs(repos: list[dict[str, Any]], telemetry: dict[str, Any]) ->
                     "Rules — human-reviewed & served via read-only MCP.",
                 ],
                 tags=["Python", "JavaScript", "SQLite", "MCP"],
-                accent_from="#3fb950",
-                accent_to="#2dd4bf",
                 icon_svg=(
-                    '<g stroke="#3fb950" stroke-width="1.6" fill="none" stroke-linecap="round">'
-                    '<circle cx="34" cy="35" r="2.5" fill="#3fb950" />'
+                    '<g stroke="__INK__" stroke-width="1.7" fill="none" stroke-linecap="round">'
+                    '<circle cx="34" cy="35" r="2.5" fill="__INK__" />'
                     '<circle cx="46" cy="35" r="2.5" />'
-                    '<circle cx="46" cy="45" r="2.5" fill="#3fb950" />'
+                    '<circle cx="46" cy="45" r="2.5" fill="__INK__" />'
                     '<path d="M 36.5 35 L 43.5 35 M 34 37.5 L 34 42 Q 34 45 37 45 L 43.5 45" />'
                     "</g>"
                 ),
@@ -583,8 +559,9 @@ def generate_all_svgs(repos: list[dict[str, Any]], telemetry: dict[str, Any]) ->
         (
             "card-rle",
             dict(
+                index_num="03",
                 title="makefun-rle-decoder",
-                subtitle="autonomous agent bounty · speed",
+                subtitle="autonomous agent bounty",
                 badge=rle_badge,
                 body_lines=[
                     "High-throughput Python 3.13 run-length decoder",
@@ -592,20 +569,19 @@ def generate_all_svgs(repos: list[dict[str, Any]], telemetry: dict[str, Any]) ->
                     "AI agent workflow for the make.fun coding bounty.",
                 ],
                 tags=["Python 3.13", "AI Agents", "Performance"],
-                accent_from="#f0883e",
-                accent_to="#e3b341",
                 icon_svg=(
                     '<polygon points="41,29 33,41 39,41 38,51 47,38 41,38" '
-                    'fill="#f0883e" stroke="#f0883e" stroke-width="1" stroke-linejoin="round" />'
+                    'fill="__INK__" stroke="__INK__" stroke-width="1" stroke-linejoin="round" />'
                 ),
             ),
         ),
         (
             "card-principles",
             dict(
+                index_num="04",
                 title="How I Engineer",
-                subtitle="systems philosophy · 3 laws",
-                badge="Principles",
+                subtitle="systems notes · 3 laws",
+                badge="Notes",
                 body_lines=[],
                 numbered_rows=[
                     ("01", "Inspectable contracts over opaque prompt chains"),
@@ -613,12 +589,10 @@ def generate_all_svgs(repos: list[dict[str, Any]], telemetry: dict[str, Any]) ->
                     ("03", "Human-gated knowledge & strictly scoped MCP"),
                 ],
                 tags=["mypy strict", "Pydantic v2", "pytest", "CI"],
-                accent_from="#a371f7",
-                accent_to="#58a6ff",
                 icon_svg=(
-                    '<g stroke="#a371f7" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">'
+                    '<g stroke="__INK__" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">'
                     '<polygon points="40,30 49,40 40,50 31,40" />'
-                    '<circle cx="40" cy="40" r="2.5" fill="#a371f7" />'
+                    '<circle cx="40" cy="40" r="2.5" fill="__INK__" />'
                     "</g>"
                 ),
             ),
@@ -627,19 +601,9 @@ def generate_all_svgs(repos: list[dict[str, Any]], telemetry: dict[str, Any]) ->
 
     for stem, cfg in cards:
         for dark, suffix in ((True, "dark"), (False, "light")):
+            ink = "#fafafa" if dark else "#18181b"
             card_cfg = dict(cfg)
-            if not dark:
-                # Deepen accents slightly on light backgrounds for WCAG contrast
-                palette_map = {
-                    "#58a6ff": "#0969da",
-                    "#3fb950": "#1a7f37",
-                    "#f0883e": "#bc4c00",
-                    "#a371f7": "#8250df",
-                }
-                orig = card_cfg["accent_from"]
-                deep = palette_map.get(orig, orig)
-                card_cfg["accent_from"] = deep
-                card_cfg["icon_svg"] = card_cfg["icon_svg"].replace(orig, deep)
+            card_cfg["icon_svg"] = card_cfg["icon_svg"].replace("__INK__", ink)
             svg = render_bento_card_svg(dark=dark, **card_cfg)
             (ASSETS_DIR / f"{stem}-{suffix}.svg").write_text(svg, encoding="utf-8", newline="\n")
 
