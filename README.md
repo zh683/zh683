@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg?v=3" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg?v=3" />
-    <img alt="Zeno (@zh683) — AI Agent &amp; Systems Engineer" src="./assets/banner-dark.svg?v=3" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg?v=4" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg?v=4" />
+    <img alt="Zeno (@zh683) — AI Agent &amp; Systems Engineer" src="./assets/banner-dark.svg?v=4" width="100%" />
   </picture>
 </p>
 
@@ -23,9 +23,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg?v=3" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg?v=3" />
-    <img alt="Zeno sketchbook neofetch telemetry card" src="./assets/terminal-dark.svg?v=3" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg?v=4" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg?v=4" />
+    <img alt="Zeno sketchbook neofetch telemetry card" src="./assets/terminal-dark.svg?v=4" width="100%" />
   </picture>
 </p>
 

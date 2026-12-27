@@ -333,13 +333,15 @@ def render_terminal_svg(telemetry: dict[str, Any], dark: bool) -> str:
     <circle cx="126" cy="114" r="2" fill="{bubble_fill}" stroke="{bubble_stroke}" stroke-width="1.1" />
   </g>
 
-  <!-- Melting Bear Sticker (scaled comfortably inside left panel) -->
-  <g class="bear-mascot" transform="translate(148, 174) scale(1.42)">
-    <path d="M -52 14 C -54 5 -46 -4 -37 -7 C -41 -16 -30 -24 -20 -17 C -10 -22 3 -23 11 -21 C 15 -31 28 -29 29 -17 C 41 -13 55 -5 62 7 C 66 13 61 18 52 18 C 30 19 -34 20 -48 18 C -51 17 -52 16 -52 14 Z" fill="#ffffff" stroke="#18181b" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" />
-    <circle cx="-13" cy="-2" r="2.2" fill="#18181b" />
-    <circle cx="12" cy="-5" r="2.2" fill="#18181b" />
-    <ellipse cx="0" cy="4" rx="7" ry="3.4" transform="rotate(-8 0 4)" fill="#ffffff" stroke="#18181b" stroke-width="2.2" />
-    <path d="M -21 -2 Q -12 3 -6 10" fill="none" stroke="#18181b" stroke-width="2.4" stroke-linecap="round" />
+  <!-- Melting Bear Sticker (outer positioning group prevents CSS transform override) -->
+  <g transform="translate(148, 178) scale(1.42)">
+    <g class="bear-mascot">
+      <path d="M -52 14 C -54 5 -46 -4 -37 -7 C -41 -16 -30 -24 -20 -17 C -10 -22 3 -23 11 -21 C 15 -31 28 -29 29 -17 C 41 -13 55 -5 62 7 C 66 13 61 18 52 18 C 30 19 -34 20 -48 18 C -51 17 -52 16 -52 14 Z" fill="#ffffff" stroke="#18181b" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="-13" cy="-2" r="2.2" fill="#18181b" />
+      <circle cx="12" cy="-5" r="2.2" fill="#18181b" />
+      <ellipse cx="0" cy="4" rx="7" ry="3.4" transform="rotate(-8 0 4)" fill="#ffffff" stroke="#18181b" stroke-width="2.2" />
+      <path d="M -21 -2 Q -12 3 -6 10" fill="none" stroke="#18181b" stroke-width="2.4" stroke-linecap="round" />
+    </g>
   </g>
   <!-- Subtle hand-drawn ground doodle line -->
   <path d="M 56 212 Q 148 208 240 213" fill="none" stroke="{divider}" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="6 4" />
