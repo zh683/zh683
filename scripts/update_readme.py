@@ -296,15 +296,15 @@ def render_terminal_svg(telemetry: dict[str, Any], dark: bool) -> str:
       <rect x="436" y="220" width="406" height="9" rx="4.5" />
     </clipPath>
     <style>
-      @keyframes squishBear {{
-        0%, 100% {{ transform: scale(1, 1) translateY(0px); }}
-        50% {{ transform: scale(1.035, 0.955) translateY(1.5px); }}
+      @keyframes bobBear {{
+        0%, 100% {{ transform: translateY(0px); }}
+        50% {{ transform: translateY(2px); }}
       }}
       @keyframes bobBubble {{
         0%, 100% {{ transform: translateY(0px); }}
         50% {{ transform: translateY(-2.5px); }}
       }}
-      .bear-mascot {{ transform-box: fill-box; transform-origin: center bottom; animation: squishBear 3.8s ease-in-out infinite; }}
+      .bear-mascot {{ animation: bobBear 3.6s ease-in-out infinite; }}
       .thought {{ animation: bobBubble 3.2s ease-in-out infinite; }}
     </style>
   </defs>
@@ -333,15 +333,13 @@ def render_terminal_svg(telemetry: dict[str, Any], dark: bool) -> str:
     <circle cx="126" cy="114" r="2" fill="{bubble_fill}" stroke="{bubble_stroke}" stroke-width="1.1" />
   </g>
 
-  <!-- Melting Bear Sticker (outer positioning group prevents CSS transform override) -->
-  <g transform="translate(148, 178) scale(1.42)">
-    <g class="bear-mascot">
-      <path d="M -52 14 C -54 5 -46 -4 -37 -7 C -41 -16 -30 -24 -20 -17 C -10 -22 3 -23 11 -21 C 15 -31 28 -29 29 -17 C 41 -13 55 -5 62 7 C 66 13 61 18 52 18 C 30 19 -34 20 -48 18 C -51 17 -52 16 -52 14 Z" fill="#ffffff" stroke="#18181b" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" />
-      <circle cx="-13" cy="-2" r="2.2" fill="#18181b" />
-      <circle cx="12" cy="-5" r="2.2" fill="#18181b" />
-      <ellipse cx="0" cy="4" rx="7" ry="3.4" transform="rotate(-8 0 4)" fill="#ffffff" stroke="#18181b" stroke-width="2.2" />
-      <path d="M -21 -2 Q -12 3 -6 10" fill="none" stroke="#18181b" stroke-width="2.4" stroke-linecap="round" />
-    </g>
+  <!-- Melting Bear Sticker baked in native absolute coordinates (centered at x=148, y=178, scale=1.42) -->
+  <g class="bear-mascot">
+    <path d="M 74.2 197.9 C 71.3 185.1 82.7 172.3 95.5 168.1 C 89.8 155.3 105.4 143.9 119.6 153.9 C 133.8 146.8 152.3 145.3 163.6 148.2 C 169.3 134.0 187.8 136.8 189.2 153.9 C 206.2 159.5 226.1 170.9 236.0 187.9 C 241.7 196.5 234.6 203.6 221.8 203.6 C 190.6 205.0 99.7 206.4 79.8 203.6 C 75.6 202.1 74.2 200.7 74.2 197.9 Z" fill="#ffffff" stroke="#18181b" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="129.5" cy="175.2" r="3.1" fill="#18181b" />
+    <circle cx="165.0" cy="170.9" r="3.1" fill="#18181b" />
+    <ellipse cx="148.0" cy="183.7" rx="9.9" ry="4.8" transform="rotate(-8 148 183.7)" fill="#ffffff" stroke="#18181b" stroke-width="3.1" />
+    <path d="M 118.2 175.2 Q 131.0 182.3 139.5 192.2" fill="none" stroke="#18181b" stroke-width="3.4" stroke-linecap="round" />
   </g>
   <!-- Subtle hand-drawn ground doodle line -->
   <path d="M 56 212 Q 148 208 240 213" fill="none" stroke="{divider}" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="6 4" />
@@ -497,7 +495,7 @@ def generate_all_svgs(repos: list[dict[str, Any]], telemetry: dict[str, Any]) ->
 
     for dark, suffix in ((True, "dark"), (False, "light")):
         svg = render_terminal_svg(telemetry, dark=dark)
-        (ASSETS_DIR / f"terminal-{suffix}.svg").write_text(svg, encoding="utf-8", newline="\n")
+        (ASSETS_DIR / f"terminal-ink-{suffix}.svg").write_text(svg, encoding="utf-8", newline="\n")
 
     narra = repo_map.get("narrascape", {})
     narra_stars = narra.get("stargazers_count", 0)
