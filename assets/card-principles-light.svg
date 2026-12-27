@@ -1,50 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="430" height="192" viewBox="0 0 430 192" role="img" aria-label="How I Engineer">
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="196" viewBox="0 0 430 196" role="img" aria-label="How I Engineer">
   <defs>
-    <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ffffff" />
-      <stop offset="100%" stop-color="#f8fafc" />
-    </linearGradient>
-    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#8250df" />
-      <stop offset="100%" stop-color="#58a6ff" />
-    </linearGradient>
-    <radialGradient id="cglow" cx="12%" cy="14%" r="58%">
-      <stop offset="0%" stop-color="#8250df" stop-opacity="0.09" />
-      <stop offset="100%" stop-color="#8250df" stop-opacity="0" />
-    </radialGradient>
+    <pattern id="cdots" x="0" y="0" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#18181b" fill-opacity="0.08" />
+    </pattern>
     <clipPath id="cclip">
-      <rect x="1" y="1" width="428" height="190" rx="14" />
+      <rect x="2" y="2" width="422" height="188" rx="14" />
     </clipPath>
   </defs>
 
+  <!-- Tactile Sketchbook Offset Shadow -->
+  <rect x="6" y="6" width="422" height="188" rx="14" fill="#18181b" />
   <g clip-path="url(#cclip)">
-    <rect x="1" y="1" width="428" height="190" fill="url(#cbg)" />
-    <rect x="1" y="1" width="428" height="190" fill="url(#cglow)" />
-    <rect x="1" y="1" width="428" height="3" fill="url(#bar)" />
+    <rect x="2" y="2" width="422" height="188" fill="#ffffff" />
+    <rect x="2" y="2" width="422" height="188" fill="url(#cdots)" />
   </g>
-  <rect x="1" y="1" width="428" height="190" rx="14" fill="none" stroke="#d0d7de" stroke-width="1" />
+  <rect x="2" y="2" width="422" height="188" rx="14" fill="none" stroke="#18181b" stroke-opacity="1" stroke-width="1.6" />
 
-  <!-- Icon Tile -->
-  <rect x="22" y="22" width="36" height="36" rx="9" fill="#8250df" fill-opacity="0.14" stroke="#8250df" stroke-opacity="0.45" stroke-width="1" />
-  <g stroke="#8250df" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><polygon points="40,30 49,40 40,50 31,40" /><circle cx="40" cy="40" r="2.5" fill="#8250df" /></g>
+  <!-- Line-Art Icon Tile -->
+  <rect x="22" y="22" width="36" height="36" rx="9" fill="#f4f4f5" stroke="#18181b" stroke-opacity="1" stroke-width="1.3" />
+  <g stroke="#18181b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><polygon points="40,30 49,40 40,50 31,40" /><circle cx="40" cy="40" r="2.5" fill="#18181b" /></g>
 
   <!-- Title & Subtitle -->
-  <text x="68" y="38" fill="#1f2328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700">How I Engineer</text>
-  <text x="68" y="54" fill="#57606a" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">systems philosophy · 3 laws</text>
+  <text x="68" y="38" fill="#18181b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700">How I Engineer</text>
+  <text x="68" y="54" fill="#71717a" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">04 · systems notes · 3 laws</text>
 
-  <!-- Top-Right Badge -->
-  <rect x="318" y="24" width="90" height="22" rx="11" fill="#f3f6fa" stroke="#8250df" stroke-opacity="0.5" stroke-width="1" />
-  <text x="363.0" y="38.5" text-anchor="middle" fill="#8250df" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="600">Principles</text>
+  <!-- Crisp High-Contrast Ink Badge -->
+  <rect x="342" y="24" width="62" height="22" rx="11" fill="#18181b" />
+  <text x="373.0" y="38.5" text-anchor="middle" fill="#ffffff" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700">Notes</text>
+
+  <line x1="22" y1="68" x2="404" y2="68" stroke="#e4e4e7" stroke-width="1" stroke-dasharray="3 3" />
 
   <!-- Body -->
-  <text x="24" y="88" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5"><tspan fill="#8250df" font-weight="700">01</tspan><tspan fill="#4b5563" dx="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Inspectable contracts over opaque prompt chains</tspan></text>
-  <text x="24" y="110" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5"><tspan fill="#8250df" font-weight="700">02</tspan><tspan fill="#4b5563" dx="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Closed-loop QA with automated bounded rework</tspan></text>
-  <text x="24" y="132" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5"><tspan fill="#8250df" font-weight="700">03</tspan><tspan fill="#4b5563" dx="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Human-gated knowledge &amp; strictly scoped MCP</tspan></text>
+  <text x="24" y="88" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5"><tspan fill="#18181b" font-weight="700">01</tspan><tspan fill="#52525b" dx="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Inspectable contracts over opaque prompt chains</tspan></text>
+  <text x="24" y="110" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5"><tspan fill="#18181b" font-weight="700">02</tspan><tspan fill="#52525b" dx="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Closed-loop QA with automated bounded rework</tspan></text>
+  <text x="24" y="132" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5"><tspan fill="#18181b" font-weight="700">03</tspan><tspan fill="#52525b" dx="10" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Human-gated knowledge &amp; strictly scoped MCP</tspan></text>
 
   <!-- Footer Pills & Arrow -->
-  <rect x="22" y="148" width="95" height="22" rx="6" fill="#f3f6fa" stroke="#d0d7de" stroke-width="1" /><text x="69.5" y="163" text-anchor="middle" fill="#24292f" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">mypy strict</text>
-  <rect x="125" y="148" width="95" height="22" rx="6" fill="#f3f6fa" stroke="#d0d7de" stroke-width="1" /><text x="172.5" y="163" text-anchor="middle" fill="#24292f" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">Pydantic v2</text>
-  <rect x="228" y="148" width="60" height="22" rx="6" fill="#f3f6fa" stroke="#d0d7de" stroke-width="1" /><text x="258.0" y="163" text-anchor="middle" fill="#24292f" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">pytest</text>
-  <rect x="296" y="148" width="46" height="22" rx="6" fill="#f3f6fa" stroke="#d0d7de" stroke-width="1" /><text x="319.0" y="163" text-anchor="middle" fill="#24292f" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">CI</text>
-  <text x="406" y="164" text-anchor="end" fill="#57606a" font-family="'JetBrains Mono', Consolas, monospace" font-size="14">↗</text>
+  <rect x="22" y="148" width="95" height="22" rx="6" fill="#f4f4f5" stroke="#18181b" stroke-opacity="0.7" stroke-width="1" /><text x="69.5" y="162.5" text-anchor="middle" fill="#18181b" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">mypy strict</text>
+  <rect x="125" y="148" width="95" height="22" rx="6" fill="#f4f4f5" stroke="#18181b" stroke-opacity="0.7" stroke-width="1" /><text x="172.5" y="162.5" text-anchor="middle" fill="#18181b" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">Pydantic v2</text>
+  <rect x="228" y="148" width="60" height="22" rx="6" fill="#f4f4f5" stroke="#18181b" stroke-opacity="0.7" stroke-width="1" /><text x="258.0" y="162.5" text-anchor="middle" fill="#18181b" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">pytest</text>
+  <rect x="296" y="148" width="46" height="22" rx="6" fill="#f4f4f5" stroke="#18181b" stroke-opacity="0.7" stroke-width="1" /><text x="319.0" y="162.5" text-anchor="middle" fill="#18181b" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">CI</text>
+  <text x="404" y="164" text-anchor="end" fill="#18181b" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" font-weight="700">↗</text>
 </svg>
