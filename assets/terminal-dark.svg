@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="320" viewBox="0 0 880 320" role="img" aria-label="Zeno terminal telemetry card">
+  <defs>
+    <radialGradient id="cat-aura" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0.22" />
+      <stop offset="65%" stop-color="#58a6ff" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#58a6ff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="visor-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#58a6ff" stop-opacity="0.52" />
+    </linearGradient>
+    <clipPath id="win-clip">
+      <rect x="1" y="1" width="878" height="318" rx="14" />
+    </clipPath>
+    <clipPath id="lang-clip">
+      <rect x="438" y="220" width="406" height="9" rx="4.5" />
+    </clipPath>
+    <style>
+      @keyframes ledPulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+      @keyframes visorGlow {
+        0%, 100% { opacity: 0.85; }
+        50% { opacity: 1; }
+      }
+      .led { animation: ledPulse 2s ease-in-out infinite; }
+      .visor { animation: visorGlow 3.2s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#win-clip)">
+    <rect x="1" y="1" width="878" height="318" fill="#0d1117" />
+    <!-- Terminal Chrome Bar -->
+    <rect x="1" y="1" width="878" height="38" fill="#161b22" />
+    <line x1="1" y1="39" x2="879" y2="39" stroke="#21262d" stroke-width="1" />
+  </g>
+  <rect x="1" y="1" width="878" height="318" rx="14" fill="none" stroke="#30363d" stroke-width="1" />
+
+  <!-- macOS Traffic Lights -->
+  <circle cx="24" cy="20" r="5.5" fill="#ff5f56" />
+  <circle cx="42" cy="20" r="5.5" fill="#ffbd2e" />
+  <circle cx="60" cy="20" r="5.5" fill="#27c93f" />
+  <text x="440" y="24" text-anchor="middle" fill="#8b949e" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="11.5">zeno@zh683 — neofetch --ai-systems</text>
+
+  <!-- Left Panel: Cyber-Cat Emblem echoing the obsidian cyber-cat avatar -->
+  <circle cx="148" cy="156" r="88" fill="url(#cat-aura)" />
+  <circle cx="148" cy="156" r="72" fill="none" stroke="#58a6ff" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="3 4" />
+
+  <!-- Cyber-Cat Vector Silhouette -->
+  <g transform="translate(148, 152)">
+    <!-- Shoulders / Body -->
+    <path d="M -34 62 C -34 40 -22 30 0 30 C 22 30 34 40 34 62 Z" fill="#161b22" stroke="#3b434d" stroke-width="1.5" />
+    <!-- Collar + Emerald LED -->
+    <rect x="-24" y="25" width="48" height="9" rx="4.5" fill="#161b22" stroke="#3b434d" stroke-width="1.2" />
+    <circle cx="10" cy="29.5" r="5" fill="#3fb950" fill-opacity="0.28" class="led" />
+    <circle cx="10" cy="29.5" r="2.3" fill="#3fb950" class="led" />
+    <!-- Head & Pointed Ears -->
+    <path d="M -36 -18 L -42 -58 L -14 -36 C -5 -39 5 -39 14 -36 L 42 -58 L 36 -18 C 43 -8 43 8 34 18 C 24 27 -24 27 -34 18 C -43 8 -43 -8 -36 -18 Z" fill="#161b22" stroke="#3b434d" stroke-width="1.6" />
+    <!-- Inner Ears -->
+    <polygon points="-33,-24 -36,-47 -19,-33" fill="#58a6ff" fill-opacity="0.16" />
+    <polygon points="33,-24 36,-47 19,-33" fill="#58a6ff" fill-opacity="0.16" />
+    <!-- Translucent Cyan Smart Visor -->
+    <path d="M -42 -11 L 42 -11 L 39 2 C 35 11 16 11 6 5 L 0 2 L -6 5 C -16 11 -35 11 -39 2 Z" fill="url(#visor-grad)" stroke="#7dd3fc" stroke-width="1.2" class="visor" />
+    <!-- Code-line Visor Reflections -->
+    <line x1="-29" y1="-4" x2="-15" y2="-4" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.8" stroke-linecap="round" />
+    <line x1="-29" y1="1" x2="-21" y2="1" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round" />
+    <line x1="17" y1="-4" x2="29" y2="-4" stroke="#ffffff" stroke-opacity="0.78" stroke-width="1.8" stroke-linecap="round" />
+    <!-- Minimalist Mouth Accent -->
+    <path d="M -5 14 Q 0 18 5 14" fill="none" stroke="#8b949e" stroke-width="1.3" stroke-linecap="round" />
+  </g>
+
+  <text x="148" y="258" text-anchor="middle" fill="#e6edf3" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.2">ZENO // @zh683</text>
+  <text x="148" y="278" text-anchor="middle" fill="#3fb950" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">● online · shipping agents</text>
+
+  <!-- Vertical Divider -->
+  <line x1="290" y1="58" x2="290" y2="298" stroke="#21262d" stroke-width="1" />
+
+  <!-- Right Panel: Live System Telemetry -->
+  <text x="316" y="74" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="14" font-weight="700">
+    <tspan fill="#58a6ff">zeno</tspan><tspan fill="#8b949e">@</tspan><tspan fill="#3fb950">github</tspan>
+  </text>
+  <text x="844" y="74" text-anchor="end" fill="#8b949e" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">kernel: agentic-systems</text>
+  <line x1="316" y1="86" x2="844" y2="86" stroke="#21262d" stroke-width="1" />
+
+  <!-- Key / Value Table -->
+  <text x="316" y="110" fill="#ffa657" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600">Role</text>
+  <text x="438" y="110" fill="#e6edf3" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">AI Agent &amp; Systems Engineer</text>
+
+  <text x="316" y="133" fill="#ffa657" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600">Focus</text>
+  <text x="438" y="133" fill="#e6edf3" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">Multi-Agent Pipelines · Contracts · QA Loops · MCP</text>
+
+  <text x="316" y="156" fill="#ffa657" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600">Flagship</text>
+  <text x="438" y="156" fill="#e6edf3" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">Narrascape (v0.2.0-beta.1) · EchoRetro</text>
+
+  <text x="316" y="179" fill="#ffa657" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600">Codebase</text>
+  <text x="438" y="179" fill="#e6edf3" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">2.7 MB open-source  ·  3 public projects</text>
+
+  <text x="316" y="202" fill="#ffa657" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600">Activity</text>
+  <text x="438" y="202" fill="#58a6ff" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">85 contributions  ·  74 commits  ·  6 PRs  ·  ★ 4</text>
+
+  <text x="316" y="229" fill="#ffa657" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600">Languages</text>
+  <rect x="438" y="220" width="406" height="9" rx="4.5" fill="#21262d" />
+  <g clip-path="url(#lang-clip)">
+    <rect x="438.0" y="220" width="393.4" height="9" fill="#58a6ff" /><rect x="831.4" y="220" width="6.5" height="9" fill="#f1e05a" /><rect x="837.9" y="220" width="4.5" height="9" fill="#3178c6" /><rect x="842.4" y="220" width="2.0" height="9" fill="#a371f7" />
+  </g>
+  <circle cx="442" cy="245" r="3.5" fill="#58a6ff" /><text x="451" y="249" fill="#8b949e" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">Python 96.9%</text><circle cx="552" cy="245" r="3.5" fill="#f1e05a" /><text x="561" y="249" fill="#8b949e" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">JavaScript 1.6%</text><circle cx="683" cy="245" r="3.5" fill="#3178c6" /><text x="692" y="249" fill="#8b949e" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">TypeScript 1.1%</text><circle cx="814" cy="245" r="3.5" fill="#a371f7" /><text x="823" y="249" fill="#8b949e" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">Other 0.4%</text>
+
+  <line x1="316" y1="266" x2="844" y2="266" stroke="#21262d" stroke-width="1" />
+  <rect x="316" y="280" width="24" height="11" rx="3" fill="#58a6ff" />
+  <rect x="348" y="280" width="24" height="11" rx="3" fill="#3fb950" />
+  <rect x="380" y="280" width="24" height="11" rx="3" fill="#a371f7" />
+  <rect x="412" y="280" width="24" height="11" rx="3" fill="#f0883e" />
+  <rect x="444" y="280" width="24" height="11" rx="3" fill="#79c0ff" />
+  <rect x="476" y="280" width="24" height="11" rx="3" fill="#56d364" />
+  <rect x="508" y="280" width="24" height="11" rx="3" fill="#d2a8ff" />
+  <rect x="540" y="280" width="24" height="11" rx="3" fill="#ffa657" />
+  <text x="844" y="290" text-anchor="end" fill="#a371f7" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">synced daily via Actions</text>
+</svg>
