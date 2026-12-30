@@ -22,11 +22,11 @@
 
   <!-- Title & Subtitle -->
   <text x="68" y="38" fill="#18181b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700">How I Engineer</text>
-  <text x="68" y="54" fill="#71717a" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">04 · systems notes · 3 laws</text>
+  <text x="68" y="54" fill="#71717a" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">02 · systems notes · 3 laws</text>
 
   <!-- Crisp High-Contrast Ink Badge -->
   <rect x="342" y="24" width="62" height="22" rx="11" fill="#18181b" />
-  <text x="373.0" y="38.5" text-anchor="middle" fill="#ffffff" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700">Notes</text>
+  <text x="373.0" y="38.5" text-anchor="middle" fill="#ffffff" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700">3 Laws</text>
 
   <line x1="22" y1="68" x2="404" y2="68" stroke="#e4e4e7" stroke-width="1" stroke-dasharray="3 3" />
 

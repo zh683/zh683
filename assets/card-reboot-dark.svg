@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="196" viewBox="0 0 430 196" role="img" aria-label="Next Up · Day 0">
+  <defs>
+    <pattern id="cdots" x="0" y="0" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#e4e4e7" fill-opacity="0.09" />
+    </pattern>
+    <clipPath id="cclip">
+      <rect x="2" y="2" width="422" height="188" rx="14" />
+    </clipPath>
+  </defs>
+
+  <!-- Tactile Sketchbook Offset Shadow -->
+  <rect x="6" y="6" width="422" height="188" rx="14" fill="#27272a" />
+  <g clip-path="url(#cclip)">
+    <rect x="2" y="2" width="422" height="188" fill="#121316" />
+    <rect x="2" y="2" width="422" height="188" fill="url(#cdots)" />
+  </g>
+  <rect x="2" y="2" width="422" height="188" rx="14" fill="none" stroke="#d4d4d8" stroke-opacity="0.68" stroke-width="1.6" />
+
+  <!-- Line-Art Icon Tile -->
+  <rect x="22" y="22" width="36" height="36" rx="9" fill="#1c1e22" stroke="#d4d4d8" stroke-opacity="0.68" stroke-width="1.3" />
+  <g stroke="#fafafa" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M 46.5 43.75 A 7.5 7.5 0 1 1 46.5 36.25" /><polyline points="42.5,36 46.5,36.25 46.8,32.2" /></g>
+
+  <!-- Title & Subtitle -->
+  <text x="68" y="38" fill="#fafafa" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700">Next Up · Day 0</text>
+  <text x="68" y="54" fill="#a1a1aa" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">01 · open-source roadmap</text>
+
+  <!-- Crisp High-Contrast Ink Badge -->
+  <rect x="342" y="24" width="62" height="22" rx="11" fill="#fafafa" />
+  <text x="373.0" y="38.5" text-anchor="middle" fill="#121316" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" font-weight="700">DAY 0</text>
+
+  <line x1="22" y1="68" x2="404" y2="68" stroke="#27272a" stroke-width="1" stroke-dasharray="3 3" />
+
+  <!-- Body -->
+  <text x="22" y="90" fill="#a1a1aa" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">Starting from zero to ship focused, developer-first</text>
+  <text x="22" y="110" fill="#a1a1aa" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">AI Agent &amp; MCP open-source tools — designed for</text>
+  <text x="22" y="130" fill="#a1a1aa" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">one-command setup, real benchmarks, and clear demos.</text>
+
+  <!-- Footer Pills & Arrow -->
+  <rect x="22" y="148" width="81" height="22" rx="6" fill="#1c1e22" stroke="#52525b" stroke-opacity="0.7" stroke-width="1" /><text x="62.5" y="162.5" text-anchor="middle" fill="#e4e4e7" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">AI Agents</text>
+  <rect x="111" y="148" width="46" height="22" rx="6" fill="#1c1e22" stroke="#52525b" stroke-opacity="0.7" stroke-width="1" /><text x="134.0" y="162.5" text-anchor="middle" fill="#e4e4e7" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">MCP</text>
+  <rect x="165" y="148" width="46" height="22" rx="6" fill="#1c1e22" stroke="#52525b" stroke-opacity="0.7" stroke-width="1" /><text x="188.0" y="162.5" text-anchor="middle" fill="#e4e4e7" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">CLI</text>
+  <rect x="219" y="148" width="95" height="22" rx="6" fill="#1c1e22" stroke="#52525b" stroke-opacity="0.7" stroke-width="1" /><text x="266.5" y="162.5" text-anchor="middle" fill="#e4e4e7" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">Open Source</text>
+  <text x="404" y="164" text-anchor="end" fill="#fafafa" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" font-weight="700">↗</text>
+</svg>
