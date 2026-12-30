@@ -3,9 +3,10 @@
 Unified around the hand-drawn monochrome melting-blob-bear avatar aesthetic:
 1. Renders dark/light sketchbook `neofetch` terminal SVGs (`assets/terminal-*.svg`)
    featuring the hand-drawn melting bear mascot + live GraphQL telemetry.
-2. Renders 2x2 monochrome ink-and-paper Bento project cards (`assets/card-*.svg`)
-   with tactile offset shadows, hand-drawn line-art icons, and live stars.
-3. Syncs the live shipping log markers inside `README.md`.
+2. Dynamically renders monochrome ink-and-paper Bento cards (`assets/card-*.svg`)
+   from live public repositories (or a clean Day 0 reboot card when starting
+   from zero) plus the engineering principles card.
+3. Syncs the featured work grid and live shipping log markers inside `README.md`.
 """
 
 from __future__ import annotations
@@ -13,6 +14,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import textwrap
 import time
 import urllib.error
 import urllib.request
@@ -29,6 +31,8 @@ ASSETS_DIR = ROOT / "assets"
 README_PATH = ROOT / "README.md"
 API_BASE = "https://api.github.com"
 
+ASSET_CACHE_VER = "v=4"
+MAX_FEATURED = 3
 MAX_REPOS = 5
 MAX_ACTIVITY = 6
 BOILERPLATE_PREFIXES = (
@@ -105,6 +109,19 @@ def fetch_public_repos() -> list[dict[str, Any]]:
     return filtered
 
 
+def select_featured_repos(repos: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    ranked = sorted(
+        repos,
+        key=lambda r: (
+            int(r.get("stargazers_count") or 0),
+            int(r.get("forks_count") or 0),
+            r.get("pushed_at") or "",
+        ),
+        reverse=True,
+    )
+    return ranked[:MAX_FEATURED]
+
+
 def fetch_telemetry(repos: list[dict[str, Any]]) -> dict[str, Any]:
     query = """
     query($login: String!) {
@@ -158,20 +175,31 @@ def fetch_telemetry(repos: list[dict[str, Any]]) -> dict[str, Any]:
                 for lname, sz in langs.items():
                     lang_bytes[lname] = lang_bytes.get(lname, 0) + int(sz)
 
-    total_bytes = sum(lang_bytes.values()) or 1
+    total_bytes = sum(lang_bytes.values())
     sorted_langs = sorted(lang_bytes.items(), key=lambda kv: kv[1], reverse=True)
     top_langs: list[tuple[str, float]] = []
-    used_pct = 0.0
-    for lname, sz in sorted_langs[:3]:
-        pct = round((sz / total_bytes) * 100.0, 1)
-        used_pct += pct
-        top_langs.append((lname, pct))
-    if len(sorted_langs) > 3:
-        rem = round(max(0.1, 100.0 - used_pct), 1)
-        top_langs.append(("Other", rem))
+    if total_bytes > 0:
+        used_pct = 0.0
+        for lname, sz in sorted_langs[:3]:
+            pct = round((sz / total_bytes) * 100.0, 1)
+            used_pct += pct
+            top_langs.append((lname, pct))
+        if len(sorted_langs) > 3:
+            rem = round(max(0.1, 100.0 - used_pct), 1)
+            top_langs.append(("Other", rem))
 
     contrib = user.get("contributionsCollection") or {}
     cal = contrib.get("contributionCalendar") or {}
+
+    featured = select_featured_repos(repos)
+    if featured:
+        parts = []
+        for r in featured[:2]:
+            stars = int(r.get("stargazers_count") or 0)
+            parts.append(f"{r['name']} (★ {stars})" if stars > 0 else r["name"])
+        shipping_summary = truncate_plain(" · ".join(parts), 48)
+    else:
+        shipping_summary = "Fresh reboot · next AI Agent OSS in progress"
 
     return {
         "repo_count": len(repos),
@@ -182,6 +210,7 @@ def fetch_telemetry(repos: list[dict[str, Any]]) -> dict[str, Any]:
         "prs": int(contrib.get("totalPullRequestContributions") or 0),
         "total_mb": total_bytes / (1024 * 1024),
         "top_langs": top_langs,
+        "shipping_summary": shipping_summary,
     }
 
 
@@ -191,11 +220,48 @@ def format_date(iso_ts: str | None) -> str:
     return iso_ts[:10].replace("-", "\u2011")
 
 
-def truncate(text: str, limit: int = 56) -> str:
-    clean = " ".join(text.splitlines()[0].split())
+def truncate_plain(text: str, limit: int = 56) -> str:
+    clean = " ".join((text or "").splitlines()[0].split()) if text else ""
     if len(clean) > limit:
         clean = clean[: limit - 1].rstrip() + "…"
-    return clean.replace("<", "&lt;").replace(">", "&gt;")
+    return clean
+
+
+def truncate(text: str, limit: int = 56) -> str:
+    return truncate_plain(text, limit).replace("<", "&lt;").replace(">", "&gt;")
+
+
+def wrap_card_lines(text: str, width: int = 46, max_lines: int = 3) -> list[str]:
+    clean = " ".join((text or "").split())
+    if not clean:
+        return ["Open-source AI Agent & systems tooling."]
+    wrapped = textwrap.wrap(clean, width=width)
+    if len(wrapped) > max_lines:
+        wrapped = wrapped[:max_lines]
+        wrapped[-1] = truncate_plain(wrapped[-1], width - 1)
+        if not wrapped[-1].endswith("…"):
+            wrapped[-1] = wrapped[-1].rstrip(".,;: ") + "…"
+    return wrapped
+
+
+def fit_tags(tags: list[str], max_width: int = 344) -> list[str]:
+    fitted: list[str] = []
+    used = 0
+    for raw in tags:
+        tag = raw.strip()
+        if not tag or tag in fitted:
+            continue
+        if len(tag) > 16:
+            tag = tag[:15].rstrip() + "…"
+        w = max(46, len(tag) * 7 + 18)
+        extra = w if not fitted else w + 8
+        if used + extra > max_width:
+            break
+        fitted.append(tag)
+        used += extra
+        if len(fitted) >= 4:
+            break
+    return fitted
 
 
 def render_terminal_svg(telemetry: dict[str, Any], dark: bool) -> str:
@@ -236,16 +302,25 @@ def render_terminal_svg(telemetry: dict[str, Any], dark: bool) -> str:
         bubble_fill = "#fafafa"
         bubble_stroke = "#18181b"
 
-    # Build monochrome tonal language bar segments (width = 406px)
     bar_x = 436.0
     bar_w = 406.0
-    langs = telemetry["top_langs"] or [("Python", 100.0)]
+    has_live_langs = bool(telemetry["top_langs"])
+    if has_live_langs:
+        lang_label_key = "Languages"
+        langs = telemetry["top_langs"]
+        legend_labels = [f"{lname} {pct:.1f}%" for lname, pct in langs]
+        weights = [pct for _, pct in langs]
+    else:
+        lang_label_key = "Core Stack"
+        legend_labels = ["Python", "TypeScript", "MCP & CLI", "CI / QA"]
+        weights = [42.0, 26.0, 20.0, 12.0]
+
     bar_rects: list[str] = []
     cur_x = bar_x
-    total_pct = sum(p for _, p in langs) or 100.0
-    for idx, (lname, pct) in enumerate(langs):
-        seg_w = (pct / total_pct) * bar_w
-        if idx == len(langs) - 1:
+    total_w = sum(weights) or 100.0
+    for idx, weight in enumerate(weights):
+        seg_w = (weight / total_w) * bar_w
+        if idx == len(weights) - 1:
             seg_w = max(2.0, bar_x + bar_w - cur_x)
         else:
             seg_w = max(5.0, seg_w)
@@ -255,12 +330,10 @@ def render_terminal_svg(telemetry: dict[str, Any], dark: bool) -> str:
         )
         cur_x += seg_w
 
-    # Compact legend guaranteed to fit well inside x=842
     legend_items: list[str] = []
     leg_x = 436.0
-    for idx, (lname, pct) in enumerate(langs):
+    for idx, label in enumerate(legend_labels):
         tone = lang_tones[min(idx, len(lang_tones) - 1)]
-        label = f"{lname} {pct:.1f}%"
         legend_items.append(
             f'<circle cx="{leg_x + 3.5:.1f}" cy="245" r="3.2" fill="{tone}" stroke="{border}" stroke-opacity="0.35" stroke-width="0.6" />'
             f'<text x="{leg_x + 11.5:.1f}" y="248.5" fill="{muted}" font-family="\'JetBrains Mono\', Consolas, monospace" font-size="10.2">{escape(label)}</text>'
@@ -272,8 +345,17 @@ def render_terminal_svg(telemetry: dict[str, Any], dark: bool) -> str:
         for i, c in enumerate(swatches)
     )
 
-    mb_str = f"{telemetry['total_mb']:.1f} MB"
-    repo_str = f"{telemetry['repo_count']} public repos"
+    if telemetry["repo_count"] > 0:
+        mb_str = f"{telemetry['total_mb']:.1f} MB"
+        repo_word = "public repo" if telemetry["repo_count"] == 1 else "public repos"
+        codebase_str = f"{mb_str} open-source  ·  {telemetry['repo_count']} {repo_word}"
+        bubble_text = "zZz... qa passed"
+        status_note = "● chill mode · high signal"
+    else:
+        codebase_str = "Clean slate  ·  building v0.1 from zero"
+        bubble_text = "zZz... day 0 build"
+        status_note = "● day 0 · rebooting oss"
+
     act_parts = []
     if telemetry["contributions"] > 0:
         act_parts.append(f"{telemetry['contributions']} contributions")
@@ -327,13 +409,13 @@ def render_terminal_svg(telemetry: dict[str, Any], dark: bool) -> str:
 
   <!-- Left Panel: Hand-Drawn Melting Blob Bear Mascot + Thought Doodle -->
   <g class="thought">
-    <rect x="80" y="68" width="136" height="28" rx="14" fill="{bubble_fill}" stroke="{bubble_stroke}" stroke-width="1.2" />
-    <text x="148" y="86" text-anchor="middle" fill="{fg_soft}" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">zZz... qa passed</text>
+    <rect x="76" y="68" width="144" height="28" rx="14" fill="{bubble_fill}" stroke="{bubble_stroke}" stroke-width="1.2" />
+    <text x="148" y="86" text-anchor="middle" fill="{fg_soft}" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">{escape(bubble_text)}</text>
     <circle cx="132" cy="105" r="3" fill="{bubble_fill}" stroke="{bubble_stroke}" stroke-width="1.1" />
     <circle cx="126" cy="114" r="2" fill="{bubble_fill}" stroke="{bubble_stroke}" stroke-width="1.1" />
   </g>
 
-  <!-- Melting Bear Sticker baked in native absolute coordinates (centered at x=148, y=178, scale=1.42) -->
+  <!-- Melting Bear Sticker baked in native absolute coordinates -->
   <g class="bear-mascot">
     <path d="M 74.2 197.9 C 71.3 185.1 82.7 172.3 95.5 168.1 C 89.8 155.3 105.4 143.9 119.6 153.9 C 133.8 146.8 152.3 145.3 163.6 148.2 C 169.3 134.0 187.8 136.8 189.2 153.9 C 206.2 159.5 226.1 170.9 236.0 187.9 C 241.7 196.5 234.6 203.6 221.8 203.6 C 190.6 205.0 99.7 206.4 79.8 203.6 C 75.6 202.1 74.2 200.7 74.2 197.9 Z" fill="#ffffff" stroke="#18181b" stroke-width="4.0" stroke-linecap="round" stroke-linejoin="round" />
     <circle cx="129.5" cy="175.2" r="3.1" fill="#18181b" />
@@ -341,11 +423,10 @@ def render_terminal_svg(telemetry: dict[str, Any], dark: bool) -> str:
     <ellipse cx="148.0" cy="183.7" rx="9.9" ry="4.8" transform="rotate(-8 148 183.7)" fill="#ffffff" stroke="#18181b" stroke-width="3.1" />
     <path d="M 118.2 175.2 Q 131.0 182.3 139.5 192.2" fill="none" stroke="#18181b" stroke-width="3.4" stroke-linecap="round" />
   </g>
-  <!-- Subtle hand-drawn ground doodle line -->
   <path d="M 56 212 Q 148 208 240 213" fill="none" stroke="{divider}" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="6 4" />
 
   <text x="148" y="256" text-anchor="middle" fill="{fg}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.2">{escape(DISPLAY_NAME.upper())} // @{escape(USERNAME)}</text>
-  <text x="148" y="276" text-anchor="middle" fill="{muted}" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">● chill mode · high signal</text>
+  <text x="148" y="276" text-anchor="middle" fill="{muted}" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">{escape(status_note)}</text>
 
   <!-- Vertical Sketch Divider -->
   <line x1="290" y1="58" x2="290" y2="298" stroke="{divider}" stroke-width="1.2" stroke-dasharray="4 4" />
@@ -363,16 +444,16 @@ def render_terminal_svg(telemetry: dict[str, Any], dark: bool) -> str:
   <text x="316" y="133" fill="{key_c}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700">Focus</text>
   <text x="436" y="133" fill="{fg_soft}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">Multi-Agent Pipelines · Contracts · QA · MCP</text>
 
-  <text x="316" y="156" fill="{key_c}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700">Flagship</text>
-  <text x="436" y="156" fill="{fg_soft}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">Narrascape (v0.2.0-beta.1) · EchoRetro</text>
+  <text x="316" y="156" fill="{key_c}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700">Shipping</text>
+  <text x="436" y="156" fill="{fg_soft}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">{escape(telemetry['shipping_summary'])}</text>
 
   <text x="316" y="179" fill="{key_c}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700">Codebase</text>
-  <text x="436" y="179" fill="{fg_soft}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">{escape(mb_str)} open-source  ·  {escape(repo_str)}</text>
+  <text x="436" y="179" fill="{fg_soft}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">{escape(codebase_str)}</text>
 
   <text x="316" y="202" fill="{key_c}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700">Activity</text>
   <text x="436" y="202" fill="{fg}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600">{escape(activity_str)}</text>
 
-  <text x="316" y="229" fill="{key_c}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700">Languages</text>
+  <text x="316" y="229" fill="{key_c}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700">{escape(lang_label_key)}</text>
   <rect x="436" y="220" width="406" height="9" rx="4.5" fill="{bar_bg}" />
   <g clip-path="url(#lang-clip)">
     {"".join(bar_rects)}
@@ -392,7 +473,7 @@ def _render_pills(tags: list[str], dark: bool) -> str:
     pill_fg = "#e4e4e7" if dark else "#18181b"
     parts: list[str] = []
     x = 22
-    for tag in tags:
+    for tag in fit_tags(tags):
         w = max(46, len(tag) * 7 + 18)
         parts.append(
             f'<rect x="{x}" y="148" width="{w}" height="22" rx="6" fill="{pill_bg}" stroke="{pill_border}" stroke-opacity="0.7" stroke-width="1" />'
@@ -428,6 +509,8 @@ def render_bento_card_svg(
     dot_op = "0.09" if dark else "0.08"
     divider = "#27272a" if dark else "#e4e4e7"
 
+    safe_title = truncate_plain(title, 20)
+    safe_subtitle = truncate_plain(subtitle, 28)
     badge_w = max(62, len(badge) * 7 + 20)
     badge_x = 404 - badge_w
 
@@ -447,7 +530,7 @@ def render_bento_card_svg(
 
     pills_svg = _render_pills(tags, dark)
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="430" height="196" viewBox="0 0 430 196" role="img" aria-label="{escape(title)}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="430" height="196" viewBox="0 0 430 196" role="img" aria-label="{escape(safe_title)}">
   <defs>
     <pattern id="cdots" x="0" y="0" width="18" height="18" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="0.8" fill="{dot_c}" fill-opacity="{dot_op}" />
@@ -470,8 +553,8 @@ def render_bento_card_svg(
   {icon_svg}
 
   <!-- Title & Subtitle -->
-  <text x="68" y="38" fill="{fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700">{escape(title)}</text>
-  <text x="68" y="54" fill="{muted}" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">{escape(index_num)} · {escape(subtitle)}</text>
+  <text x="68" y="38" fill="{fg}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700">{escape(safe_title)}</text>
+  <text x="68" y="54" fill="{muted}" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">{escape(index_num)} · {escape(safe_subtitle)}</text>
 
   <!-- Crisp High-Contrast Ink Badge -->
   <rect x="{badge_x}" y="24" width="{badge_w}" height="22" rx="11" fill="{badge_bg}" />
@@ -489,99 +572,135 @@ def render_bento_card_svg(
 """
 
 
-def generate_all_svgs(repos: list[dict[str, Any]], telemetry: dict[str, Any]) -> None:
+REPO_ICONS = [
+    (
+        '<g stroke="__INK__" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">'
+        '<polyline points="33,35 38,40 33,45" />'
+        '<line x1="40" y1="45" x2="47" y2="45" />'
+        "</g>"
+    ),
+    (
+        '<g stroke="__INK__" stroke-width="1.7" fill="none" stroke-linecap="round">'
+        '<circle cx="34" cy="35" r="2.5" fill="__INK__" />'
+        '<circle cx="46" cy="35" r="2.5" />'
+        '<circle cx="46" cy="45" r="2.5" fill="__INK__" />'
+        '<path d="M 36.5 35 L 43.5 35 M 34 37.5 L 34 42 Q 34 45 37 45 L 43.5 45" />'
+        "</g>"
+    ),
+    (
+        '<polygon points="41,29 33,41 39,41 38,51 47,38 41,38" '
+        'fill="__INK__" stroke="__INK__" stroke-width="1" stroke-linejoin="round" />'
+    ),
+]
+
+REBOOT_ICON = (
+    '<g stroke="__INK__" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M 46.5 43.75 A 7.5 7.5 0 1 1 46.5 36.25" />'
+    '<polyline points="42.5,36 46.5,36.25 46.8,32.2" />'
+    "</g>"
+)
+
+PRINCIPLES_ICON = (
+    '<g stroke="__INK__" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">'
+    '<polygon points="40,30 49,40 40,50 31,40" />'
+    '<circle cx="40" cy="40" r="2.5" fill="__INK__" />'
+    "</g>"
+)
+
+
+def _render_card_link(stem: str, href: str, alt: str, width: str = "49%") -> str:
+    return (
+        f'  <a href="{escape(href)}">\n'
+        f"    <picture>\n"
+        f'      <source media="(prefers-color-scheme: dark)" srcset="./assets/{stem}-dark.svg?{ASSET_CACHE_VER}" />\n'
+        f'      <source media="(prefers-color-scheme: light)" srcset="./assets/{stem}-light.svg?{ASSET_CACHE_VER}" />\n'
+        f'      <img alt="{escape(alt)}" src="./assets/{stem}-dark.svg?{ASSET_CACHE_VER}" width="{width}" />\n'
+        f"    </picture>\n"
+        f"  </a>"
+    )
+
+
+def generate_all_svgs(repos: list[dict[str, Any]], telemetry: dict[str, Any]) -> str:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
-    repo_map = {r["name"].lower(): r for r in repos}
 
     for dark, suffix in ((True, "dark"), (False, "light")):
         svg = render_terminal_svg(telemetry, dark=dark)
         (ASSETS_DIR / f"terminal-ink-{suffix}.svg").write_text(svg, encoding="utf-8", newline="\n")
 
-    narra = repo_map.get("narrascape", {})
-    narra_stars = narra.get("stargazers_count", 0)
-    narra_forks = narra.get("forks_count", 0)
-    narra_badge = f"★ {narra_stars} · ⑂ {narra_forks}" if narra_stars else "v0.2.0-beta.1"
+    featured = select_featured_repos(repos)
+    cards: list[tuple[str, str, str, dict[str, Any]]] = []
 
-    echo = repo_map.get("echoretro", {})
-    echo_stars = echo.get("stargazers_count", 0)
-    echo_badge = f"★ {echo_stars} · MCP" if echo_stars else "MCP · HITL"
+    if featured:
+        for idx, repo in enumerate(featured, start=1):
+            name = repo["name"]
+            url = repo["html_url"]
+            stars = int(repo.get("stargazers_count") or 0)
+            forks = int(repo.get("forks_count") or 0)
+            lang = repo.get("language") or "OSS"
+            topics = repo.get("topics") or []
+            pushed = format_date(repo.get("pushed_at"))
 
-    rle = repo_map.get("makefun-rle-decoder", {})
-    rle_stars = rle.get("stargazers_count", 0)
-    rle_badge = f"★ {rle_stars} · Py3.13" if rle_stars else "Bounty · Py3.13"
+            if stars > 0 and forks > 0:
+                badge = f"★ {stars} · ⑂ {forks}"
+            elif stars > 0:
+                badge = f"★ {stars} · {lang}"
+            else:
+                badge = f"NEW · {lang}"
 
-    cards = [
-        (
-            "card-narrascape",
-            dict(
-                index_num="01",
-                title="Narrascape",
-                subtitle="ai-film-pipeline · v0.2.0-beta.1",
-                badge=narra_badge,
-                body_lines=[
-                    "Staged AI film-production pipeline with AI Director,",
-                    "executable continuity contracts, film-timeline assembly,",
-                    "visual semantic QA, and automated rework loops.",
-                ],
-                tags=["Python", "TypeScript", "Docker", "FFmpeg"],
-                icon_svg=(
-                    '<g stroke="__INK__" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">'
-                    '<rect x="30" y="31" width="20" height="18" rx="3" />'
-                    '<line x1="30" y1="36" x2="50" y2="36" />'
-                    '<polygon points="38,40 44,43 38,46" fill="__INK__" stroke="none" />'
-                    "</g>"
+            subtitle = f"{lang.lower()} · {pushed}" if pushed else lang.lower()
+            tags = [lang] + [t for t in topics if t.lower() != lang.lower()]
+            if len(tags) < 2:
+                tags.extend(["AI Agents", "Open Source"])
+
+            cards.append(
+                (
+                    f"card-repo-{idx}",
+                    url,
+                    f"{name} — {truncate_plain(repo.get('description') or 'Open-source project', 64)}",
+                    dict(
+                        index_num=f"{idx:02d}",
+                        title=name,
+                        subtitle=subtitle,
+                        badge=badge,
+                        body_lines=wrap_card_lines(repo.get("description") or ""),
+                        tags=tags,
+                        icon_svg=REPO_ICONS[(idx - 1) % len(REPO_ICONS)],
+                    ),
+                )
+            )
+    else:
+        cards.append(
+            (
+                "card-reboot",
+                f"https://github.com/{USERNAME}?tab=repositories",
+                "Next Up · Day 0 — Starting from zero to ship open-source AI Agent tools",
+                dict(
+                    index_num="01",
+                    title="Next Up · Day 0",
+                    subtitle="open-source roadmap",
+                    badge="DAY 0",
+                    body_lines=[
+                        "Starting from zero to ship focused, developer-first",
+                        "AI Agent & MCP open-source tools — designed for",
+                        "one-command setup, real benchmarks, and clear demos.",
+                    ],
+                    tags=["AI Agents", "MCP", "CLI", "Open Source"],
+                    icon_svg=REBOOT_ICON,
                 ),
-            ),
-        ),
-        (
-            "card-echoretro",
-            dict(
-                index_num="02",
-                title="EchoRetro",
-                subtitle="plannotator · dual-track retro",
-                badge=echo_badge,
-                body_lines=[
-                    "AI-assisted event retrospective workbench separating",
-                    "single-event Plan Patches from evidence-backed KB",
-                    "Rules — human-reviewed & served via read-only MCP.",
-                ],
-                tags=["Python", "JavaScript", "SQLite", "MCP"],
-                icon_svg=(
-                    '<g stroke="__INK__" stroke-width="1.7" fill="none" stroke-linecap="round">'
-                    '<circle cx="34" cy="35" r="2.5" fill="__INK__" />'
-                    '<circle cx="46" cy="35" r="2.5" />'
-                    '<circle cx="46" cy="45" r="2.5" fill="__INK__" />'
-                    '<path d="M 36.5 35 L 43.5 35 M 34 37.5 L 34 42 Q 34 45 37 45 L 43.5 45" />'
-                    "</g>"
-                ),
-            ),
-        ),
-        (
-            "card-rle",
-            dict(
-                index_num="03",
-                title="makefun-rle-decoder",
-                subtitle="autonomous agent bounty",
-                badge=rle_badge,
-                body_lines=[
-                    "High-throughput Python 3.13 run-length decoder",
-                    "engineered and benchmarked through an autonomous",
-                    "AI agent workflow for the make.fun coding bounty.",
-                ],
-                tags=["Python 3.13", "AI Agents", "Performance"],
-                icon_svg=(
-                    '<polygon points="41,29 33,41 39,41 38,51 47,38 41,38" '
-                    'fill="__INK__" stroke="__INK__" stroke-width="1" stroke-linejoin="round" />'
-                ),
-            ),
-        ),
+            )
+        )
+
+    principles_idx = len(cards) + 1
+    cards.append(
         (
             "card-principles",
+            f"https://github.com/{USERNAME}?tab=repositories",
+            "How I Engineer — Systems principles",
             dict(
-                index_num="04",
+                index_num=f"{principles_idx:02d}",
                 title="How I Engineer",
                 subtitle="systems notes · 3 laws",
-                badge="Notes",
+                badge="3 Laws",
                 body_lines=[],
                 numbered_rows=[
                     ("01", "Inspectable contracts over opaque prompt chains"),
@@ -589,23 +708,38 @@ def generate_all_svgs(repos: list[dict[str, Any]], telemetry: dict[str, Any]) ->
                     ("03", "Human-gated knowledge & strictly scoped MCP"),
                 ],
                 tags=["mypy strict", "Pydantic v2", "pytest", "CI"],
-                icon_svg=(
-                    '<g stroke="__INK__" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">'
-                    '<polygon points="40,30 49,40 40,50 31,40" />'
-                    '<circle cx="40" cy="40" r="2.5" fill="__INK__" />'
-                    "</g>"
-                ),
+                icon_svg=PRINCIPLES_ICON,
             ),
-        ),
-    ]
+        )
+    )
 
-    for stem, cfg in cards:
+    expected_files: set[str] = set()
+    for stem, _, _, cfg in cards:
         for dark, suffix in ((True, "dark"), (False, "light")):
             ink = "#fafafa" if dark else "#18181b"
             card_cfg = dict(cfg)
             card_cfg["icon_svg"] = card_cfg["icon_svg"].replace("__INK__", ink)
             svg = render_bento_card_svg(dark=dark, **card_cfg)
-            (ASSETS_DIR / f"{stem}-{suffix}.svg").write_text(svg, encoding="utf-8", newline="\n")
+            filename = f"{stem}-{suffix}.svg"
+            expected_files.add(filename)
+            (ASSETS_DIR / filename).write_text(svg, encoding="utf-8", newline="\n")
+
+    # Remove stale card SVGs from previous cycles so the repo stays clean
+    for old_svg in ASSETS_DIR.glob("card-*.svg"):
+        if old_svg.name not in expected_files:
+            old_svg.unlink()
+
+    # Build balanced rows of 2 cards for README.md
+    rows: list[str] = []
+    for i in range(0, len(cards), 2):
+        chunk = cards[i : i + 2]
+        width = "49%" if len(chunk) == 2 else "49%"
+        links = "\n".join(
+            _render_card_link(stem, href, alt, width=width)
+            for stem, href, alt, _ in chunk
+        )
+        rows.append(f'<p align="center">\n{links}\n</p>')
+    return "\n\n".join(rows)
 
 
 def build_recent_repos_md(repos: list[dict[str, Any]]) -> str:
@@ -622,7 +756,7 @@ def build_recent_repos_md(repos: list[dict[str, Any]]) -> str:
         if pushed:
             parts.append(f"updated {pushed}")
         lines.append(f"- [**{name}**]({url})<br /><sub>{' · '.join(parts)}</sub>")
-    return "\n".join(lines) if lines else "- _No public repositories yet._"
+    return "\n".join(lines) if lines else "- _Clean slate — first new open-source release loading…_"
 
 
 def build_recent_activity_md(repos: list[dict[str, Any]]) -> str:
@@ -676,7 +810,7 @@ def build_recent_activity_md(repos: list[dict[str, Any]]) -> str:
 
     items.sort(key=lambda pair: pair[0], reverse=True)
     lines = [line for _, line in items[:MAX_ACTIVITY]]
-    return "\n".join(lines) if lines else "- _No recent public activity yet._"
+    return "\n".join(lines) if lines else "- _Fresh shipping log — next public release coming soon._"
 
 
 def replace_section(content: str, marker: str, body: str) -> str:
@@ -694,13 +828,14 @@ def replace_section(content: str, marker: str, body: str) -> str:
 def main() -> None:
     repos = fetch_public_repos()
     telemetry = fetch_telemetry(repos)
-    generate_all_svgs(repos, telemetry)
+    featured_md = generate_all_svgs(repos, telemetry)
 
     repos_md = build_recent_repos_md(repos)
     activity_md = build_recent_activity_md(repos)
 
     original = README_PATH.read_text(encoding="utf-8")
-    updated = replace_section(original, "recent_repos", repos_md)
+    updated = replace_section(original, "featured_work", featured_md)
+    updated = replace_section(updated, "recent_repos", repos_md)
     updated = replace_section(updated, "recent_activity", activity_md)
 
     if updated != original:
