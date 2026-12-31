@@ -56,8 +56,8 @@
   <samp>
     Flagship: <a href="https://github.com/zh683/thinkshift"><b>ThinkShift v0.2.2</b></a> &nbsp;·&nbsp;
     <a href="https://zh683.github.io/thinkshift">Interactive Trace Demo ↗</a> &nbsp;·&nbsp;
-    <a href="https://github.com/zh683/thinkshift/blob/main/docs/research.md">8-Paper Research Foundations ↗</a> &nbsp;·&nbsp;
-    <a href="https://github.com/zh683/thinkshift#native-agent-integrations-codex-cli--google-antigravity">Codex &amp; Antigravity MCP</a>
+    <a href="https://github.com/zh683/thinkshift/blob/main/docs/research.md">9-Paper Research Foundations ↗</a> &nbsp;·&nbsp;
+    <a href="https://github.com/zh683/thinkshift#native-agent-integrations-codex-cli--google-antigravity">Zero-Key Antigravity Plugin &amp; MCP</a>
   </samp>
 </p>
 
