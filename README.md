@@ -93,8 +93,10 @@
 #### Latest Releases & Commits
 
 <!-- recent_activity starts -->
+- **Release** [thinkshift `v0.2.0`](https://github.com/zh683/thinkshift/releases/tag/v0.2.0) · <sub>2026‑12‑31</sub>
+- [`thinkshift`](https://github.com/zh683/thinkshift/commit/ff10148a26c2d4fca21a70235a749d0142c6caac) feat: release v0.2.0 — async parallel execution… · <sub>2026‑12‑31</sub>
+- [`thinkshift`](https://github.com/zh683/thinkshift/commit/c006430e106b4e9c37e1b9781f741612c2201c29) docs(community): add live CLI demo screenshot,… · <sub>2026‑12‑31</sub>
 - **Release** [thinkshift `v0.1.0`](https://github.com/zh683/thinkshift/releases/tag/v0.1.0) · <sub>2026‑12‑31</sub>
-- [`thinkshift`](https://github.com/zh683/thinkshift/commit/c55c75455e0539bfddd05404d97e4958de968849) feat: initial release of ThinkShift v0.1.0 · <sub>2026‑12‑31</sub>
 <!-- recent_activity ends -->
 
 </td>
