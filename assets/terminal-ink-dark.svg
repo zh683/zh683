@@ -42,7 +42,7 @@
   <!-- Left Panel: Hand-Drawn Melting Blob Bear Mascot + Thought Doodle -->
   <g class="thought">
     <rect x="76" y="68" width="144" height="28" rx="14" fill="#1c1e22" stroke="#71717a" stroke-width="1.2" />
-    <text x="148" y="86" text-anchor="middle" fill="#e4e4e7" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">zZz... day 0 build</text>
+    <text x="148" y="86" text-anchor="middle" fill="#e4e4e7" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">zZz... qa passed</text>
     <circle cx="132" cy="105" r="3" fill="#1c1e22" stroke="#71717a" stroke-width="1.1" />
     <circle cx="126" cy="114" r="2" fill="#1c1e22" stroke="#71717a" stroke-width="1.1" />
   </g>
@@ -58,7 +58,7 @@
   <path d="M 56 212 Q 148 208 240 213" fill="none" stroke="#3f3f46" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="6 4" />
 
   <text x="148" y="256" text-anchor="middle" fill="#fafafa" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.2">ZENO // @zh683</text>
-  <text x="148" y="276" text-anchor="middle" fill="#a1a1aa" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">● day 0 · rebooting oss</text>
+  <text x="148" y="276" text-anchor="middle" fill="#a1a1aa" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">● chill mode · high signal</text>
 
   <!-- Vertical Sketch Divider -->
   <line x1="290" y1="58" x2="290" y2="298" stroke="#3f3f46" stroke-width="1.2" stroke-dasharray="4 4" />
@@ -77,20 +77,20 @@
   <text x="436" y="133" fill="#e4e4e7" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">Multi-Agent Pipelines · Contracts · QA · MCP</text>
 
   <text x="316" y="156" fill="#fafafa" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700">Shipping</text>
-  <text x="436" y="156" fill="#e4e4e7" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">Fresh reboot · next AI Agent OSS in progress</text>
+  <text x="436" y="156" fill="#e4e4e7" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">thinkshift</text>
 
   <text x="316" y="179" fill="#fafafa" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700">Codebase</text>
-  <text x="436" y="179" fill="#e4e4e7" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">Clean slate  ·  building v0.1 from zero</text>
+  <text x="436" y="179" fill="#e4e4e7" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">0.1 MB open-source  ·  1 public repo</text>
 
   <text x="316" y="202" fill="#fafafa" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700">Activity</text>
-  <text x="436" y="202" fill="#fafafa" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600">10 contributions  ·  8 commits  ·  ★ 0</text>
+  <text x="436" y="202" fill="#fafafa" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600">13 contributions  ·  10 commits  ·  ★ 0</text>
 
-  <text x="316" y="229" fill="#fafafa" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700">Core Stack</text>
+  <text x="316" y="229" fill="#fafafa" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700">Languages</text>
   <rect x="436" y="220" width="406" height="9" rx="4.5" fill="#27272a" />
   <g clip-path="url(#lang-clip)">
-    <rect x="436.0" y="220" width="170.5" height="9" fill="#fafafa" /><rect x="606.5" y="220" width="105.6" height="9" fill="#a1a1aa" /><rect x="712.1" y="220" width="81.2" height="9" fill="#71717a" /><rect x="793.3" y="220" width="48.7" height="9" fill="#52525b" />
+    <rect x="436.0" y="220" width="406.0" height="9" fill="#fafafa" />
   </g>
-  <circle cx="439.5" cy="245" r="3.2" fill="#fafafa" stroke="#d4d4d8" stroke-opacity="0.35" stroke-width="0.6" /><text x="447.5" y="248.5" fill="#a1a1aa" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.2">Python</text><circle cx="513.5" cy="245" r="3.2" fill="#a1a1aa" stroke="#d4d4d8" stroke-opacity="0.35" stroke-width="0.6" /><text x="521.5" y="248.5" fill="#a1a1aa" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.2">TypeScript</text><circle cx="595.5" cy="245" r="3.2" fill="#71717a" stroke="#d4d4d8" stroke-opacity="0.35" stroke-width="0.6" /><text x="603.5" y="248.5" fill="#a1a1aa" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.2">MCP &amp; CLI</text><circle cx="671.3" cy="245" r="3.2" fill="#52525b" stroke="#d4d4d8" stroke-opacity="0.35" stroke-width="0.6" /><text x="679.3" y="248.5" fill="#a1a1aa" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.2">CI / QA</text>
+  <circle cx="439.5" cy="245" r="3.2" fill="#fafafa" stroke="#d4d4d8" stroke-opacity="0.35" stroke-width="0.6" /><text x="447.5" y="248.5" fill="#a1a1aa" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.2">Python 100.0%</text>
 
   <line x1="316" y1="266" x2="842" y2="266" stroke="#3f3f46" stroke-width="1" />
   <rect x="316" y="280" width="24" height="11" rx="3" fill="#fafafa" stroke="#d4d4d8" stroke-opacity="0.3" stroke-width="0.8" />

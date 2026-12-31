@@ -35,11 +35,11 @@
 
 <!-- featured_work starts -->
 <p align="center">
-  <a href="https://github.com/zh683?tab=repositories">
+  <a href="https://github.com/zh683/thinkshift">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-reboot-dark.svg?v=4" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/card-reboot-light.svg?v=4" />
-      <img alt="Next Up · Day 0 — Starting from zero to ship open-source AI Agent tools" src="./assets/card-reboot-dark.svg?v=4" width="49%" />
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-repo-1-dark.svg?v=4" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/card-repo-1-light.svg?v=4" />
+      <img alt="thinkshift — Shift thinking effort per agent stage — escalate automatically…" src="./assets/card-repo-1-dark.svg?v=4" width="49%" />
     </picture>
   </a>
   <a href="https://github.com/zh683?tab=repositories">
@@ -84,7 +84,7 @@
 #### Active Repositories
 
 <!-- recent_repos starts -->
-- _Clean slate — first new open-source release loading…_
+- [**thinkshift**](https://github.com/zh683/thinkshift)<br /><sub>`Python` · updated 2026‑12‑31</sub>
 <!-- recent_repos ends -->
 
 </td>
@@ -93,7 +93,8 @@
 #### Latest Releases & Commits
 
 <!-- recent_activity starts -->
-- _Fresh shipping log — next public release coming soon._
+- **Release** [thinkshift `v0.1.0`](https://github.com/zh683/thinkshift/releases/tag/v0.1.0) · <sub>2026‑12‑31</sub>
+- [`thinkshift`](https://github.com/zh683/thinkshift/commit/c55c75455e0539bfddd05404d97e4958de968849) feat: initial release of ThinkShift v0.1.0 · <sub>2026‑12‑31</sub>
 <!-- recent_activity ends -->
 
 </td>
