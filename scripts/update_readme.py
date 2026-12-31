@@ -31,7 +31,7 @@ ASSETS_DIR = ROOT / "assets"
 README_PATH = ROOT / "README.md"
 API_BASE = "https://api.github.com"
 
-ASSET_CACHE_VER = "v=4"
+ASSET_CACHE_VER = "v=5"
 MAX_FEATURED = 3
 MAX_REPOS = 5
 MAX_ACTIVITY = 6
@@ -442,7 +442,7 @@ def render_terminal_svg(telemetry: dict[str, Any], dark: bool) -> str:
   <text x="436" y="110" fill="{fg_soft}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">AI Agent &amp; Systems Engineer</text>
 
   <text x="316" y="133" fill="{key_c}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700">Focus</text>
-  <text x="436" y="133" fill="{fg_soft}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">Multi-Agent Pipelines · Contracts · QA · MCP</text>
+  <text x="436" y="133" fill="{fg_soft}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">Diverge Low, Converge High · Multi-Agent · MCP</text>
 
   <text x="316" y="156" fill="{key_c}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="700">Shipping</text>
   <text x="436" y="156" fill="{fg_soft}" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">{escape(telemetry['shipping_summary'])}</text>

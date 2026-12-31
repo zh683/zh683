@@ -23,9 +23,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-ink-dark.svg?v=4" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-ink-light.svg?v=4" />
-    <img alt="Zeno sketchbook neofetch telemetry card" src="./assets/terminal-ink-dark.svg?v=4" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-ink-dark.svg?v=5" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-ink-light.svg?v=5" />
+    <img alt="Zeno sketchbook neofetch telemetry card" src="./assets/terminal-ink-dark.svg?v=5" width="100%" />
   </picture>
 </p>
 
@@ -52,6 +52,15 @@
 </p>
 <!-- featured_work ends -->
 
+<p align="center">
+  <samp>
+    Flagship: <a href="https://github.com/zh683/thinkshift"><b>ThinkShift v0.2.2</b></a> &nbsp;·&nbsp;
+    <a href="https://zh683.github.io/thinkshift">Interactive Trace Demo ↗</a> &nbsp;·&nbsp;
+    <a href="https://github.com/zh683/thinkshift/blob/main/docs/research.md">8-Paper Research Foundations ↗</a> &nbsp;·&nbsp;
+    <a href="https://github.com/zh683/thinkshift#native-agent-integrations-codex-cli--google-antigravity">Codex &amp; Antigravity MCP</a>
+  </samp>
+</p>
+
 ---
 
 ### Tech Stack
@@ -59,20 +68,18 @@
 <p align="center">
   <img alt="Python" src="https://img.shields.io/badge/Python-18181b?style=for-the-badge&amp;logo=python&amp;logoColor=fafafa" />
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-18181b?style=for-the-badge&amp;logo=typescript&amp;logoColor=fafafa" />
+  <img alt="Pydantic v2" src="https://img.shields.io/badge/Pydantic_v2-18181b?style=for-the-badge&amp;logo=pydantic&amp;logoColor=fafafa" />
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-18181b?style=for-the-badge&amp;logo=fastapi&amp;logoColor=fafafa" />
-  <img alt="SQLite" src="https://img.shields.io/badge/SQLite-18181b?style=for-the-badge&amp;logo=sqlite&amp;logoColor=fafafa" />
-  <img alt="Docker" src="https://img.shields.io/badge/Docker-18181b?style=for-the-badge&amp;logo=docker&amp;logoColor=fafafa" />
   <img alt="GitHub Actions" src="https://img.shields.io/badge/Actions-18181b?style=for-the-badge&amp;logo=githubactions&amp;logoColor=fafafa" />
 </p>
 
 <p align="center">
-  <img alt="Multi-Agent Pipelines" src="https://img.shields.io/badge/Multi--Agent_Pipelines-fafafa?style=for-the-badge&amp;logo=probot&amp;logoColor=18181b" />
-  <img alt="Model Context Protocol" src="https://img.shields.io/badge/MCP-fafafa?style=for-the-badge&amp;logo=anthropic&amp;logoColor=18181b" />
-  <img alt="Pydantic v2" src="https://img.shields.io/badge/Pydantic_v2-fafafa?style=for-the-badge&amp;logo=pydantic&amp;logoColor=18181b" />
+  <img alt="Multi-Agent Orchestration" src="https://img.shields.io/badge/Multi--Agent_Orchestration-fafafa?style=for-the-badge&amp;logo=probot&amp;logoColor=18181b" />
+  <img alt="Model Context Protocol" src="https://img.shields.io/badge/MCP_Servers-fafafa?style=for-the-badge&amp;logo=anthropic&amp;logoColor=18181b" />
+  <img alt="Gemini / Codex / Antigravity" src="https://img.shields.io/badge/Gemini_%C2%B7_Codex_%C2%B7_Antigravity-fafafa?style=for-the-badge&amp;logo=googlegemini&amp;logoColor=18181b" />
   <img alt="pytest" src="https://img.shields.io/badge/pytest-fafafa?style=for-the-badge&amp;logo=pytest&amp;logoColor=18181b" />
-  <img alt="Ruff" src="https://img.shields.io/badge/Ruff-fafafa?style=for-the-badge&amp;logo=ruff&amp;logoColor=18181b" />
+  <img alt="Ruff & mypy" src="https://img.shields.io/badge/Ruff_%26_mypy_strict-fafafa?style=for-the-badge&amp;logo=ruff&amp;logoColor=18181b" />
 </p>
-
 ---
 
 ### Shipping Log
