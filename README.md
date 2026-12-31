@@ -37,16 +37,16 @@
 <p align="center">
   <a href="https://github.com/zh683/thinkshift">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-repo-1-dark.svg?v=4" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/card-repo-1-light.svg?v=4" />
-      <img alt="thinkshift — Diverge low, converge high: shift thinking effort per agent sta…" src="./assets/card-repo-1-dark.svg?v=4" width="49%" />
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-repo-1-dark.svg?v=5" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/card-repo-1-light.svg?v=5" />
+      <img alt="thinkshift — Diverge low, converge high: shift thinking effort per agent sta…" src="./assets/card-repo-1-dark.svg?v=5" width="49%" />
     </picture>
   </a>
   <a href="https://github.com/zh683?tab=repositories">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-principles-dark.svg?v=4" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/card-principles-light.svg?v=4" />
-      <img alt="How I Engineer — Systems principles" src="./assets/card-principles-dark.svg?v=4" width="49%" />
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-principles-dark.svg?v=5" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/card-principles-light.svg?v=5" />
+      <img alt="How I Engineer — Systems principles" src="./assets/card-principles-dark.svg?v=5" width="49%" />
     </picture>
   </a>
 </p>
@@ -100,11 +100,11 @@
 #### Latest Releases & Commits
 
 <!-- recent_activity starts -->
-- [`thinkshift`](https://github.com/zh683/thinkshift/commit/e8980b65ead7cd5418dc91d80b772079358b3d96) feat(research): add Diverge Low, Converge High… · <sub>2026‑12‑31</sub>
+- **Release** [thinkshift `v0.2.2`](https://github.com/zh683/thinkshift/releases/tag/v0.2.2) · <sub>2026‑12‑31</sub>
+- [`thinkshift#15`](https://github.com/zh683/thinkshift/pull/15) feat(antigravity): add zero-key native subagent m… · <sub>2026‑12‑31</sub>
+- [`thinkshift#14`](https://github.com/zh683/thinkshift/pull/14) feat(antigravity): add auto-discovered workspace… · <sub>2026‑12‑31</sub>
 - **Release** [thinkshift `v0.2.1`](https://github.com/zh683/thinkshift/releases/tag/v0.2.1) · <sub>2026‑12‑31</sub>
-- [`thinkshift`](https://github.com/zh683/thinkshift/commit/f6d988c9aa928b013d77b8cb9d8e6edd87ffa353) feat(agents): add native Codex CLI and Google A… · <sub>2026‑12‑31</sub>
 - **Release** [thinkshift `v0.2.0`](https://github.com/zh683/thinkshift/releases/tag/v0.2.0) · <sub>2026‑12‑31</sub>
-- **Release** [thinkshift `v0.1.0`](https://github.com/zh683/thinkshift/releases/tag/v0.1.0) · <sub>2026‑12‑31</sub>
 <!-- recent_activity ends -->
 
 </td>
