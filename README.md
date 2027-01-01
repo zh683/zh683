@@ -39,7 +39,7 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/card-repo-1-dark.svg?v=5" />
       <source media="(prefers-color-scheme: light)" srcset="./assets/card-repo-1-light.svg?v=5" />
-      <img alt="thinkshift — Diverge low, converge high: shift thinking effort per agent sta…" src="./assets/card-repo-1-dark.svg?v=5" width="49%" />
+      <img alt="thinkshift — An open-source agent skill that splits complex tasks across nat…" src="./assets/card-repo-1-dark.svg?v=5" width="49%" />
     </picture>
   </a>
   <a href="https://github.com/zh683?tab=repositories">
@@ -91,7 +91,7 @@
 #### Active Repositories
 
 <!-- recent_repos starts -->
-- [**thinkshift**](https://github.com/zh683/thinkshift)<br /><sub>`Python` · ★ 1 · updated 2026‑12‑31</sub>
+- [**thinkshift**](https://github.com/zh683/thinkshift)<br /><sub>`Python` · ★ 1 · updated 2027‑01‑01</sub>
 <!-- recent_repos ends -->
 
 </td>
@@ -100,11 +100,11 @@
 #### Latest Releases & Commits
 
 <!-- recent_activity starts -->
-- **Release** [thinkshift `v0.2.2`](https://github.com/zh683/thinkshift/releases/tag/v0.2.2) · <sub>2026‑12‑31</sub>
-- [`thinkshift#15`](https://github.com/zh683/thinkshift/pull/15) feat(antigravity): add zero-key native subagent m… · <sub>2026‑12‑31</sub>
-- [`thinkshift#14`](https://github.com/zh683/thinkshift/pull/14) feat(antigravity): add auto-discovered workspace… · <sub>2026‑12‑31</sub>
-- **Release** [thinkshift `v0.2.1`](https://github.com/zh683/thinkshift/releases/tag/v0.2.1) · <sub>2026‑12‑31</sub>
-- **Release** [thinkshift `v0.2.0`](https://github.com/zh683/thinkshift/releases/tag/v0.2.0) · <sub>2026‑12‑31</sub>
+- [`thinkshift#21`](https://github.com/zh683/thinkshift/pull/21) Give ThinkShift a bilingual interactive demo and… · <sub>2027‑01‑01</sub>
+- **Release** [thinkshift `v0.5.0`](https://github.com/zh683/thinkshift/releases/tag/v0.5.0) · <sub>2027‑01‑01</sub>
+- [`thinkshift#20`](https://github.com/zh683/thinkshift/pull/20) v0.5.0 · Automatic native agent routing and per-t… · <sub>2027‑01‑01</sub>
+- **Release** [thinkshift `v0.4.0`](https://github.com/zh683/thinkshift/releases/tag/v0.4.0) · <sub>2027‑01‑01</sub>
+- **Release** [thinkshift `v0.3.0`](https://github.com/zh683/thinkshift/releases/tag/v0.3.0) · <sub>2027‑01‑01</sub>
 <!-- recent_activity ends -->
 
 </td>
