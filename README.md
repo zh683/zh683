@@ -100,11 +100,11 @@
 #### Latest Releases & Commits
 
 <!-- recent_activity starts -->
+- **Release** [thinkshift `v0.6.0`](https://github.com/zh683/thinkshift/releases/tag/v0.6.0) · <sub>2027‑01‑02</sub>
 - [`thinkshift#25`](https://github.com/zh683/thinkshift/pull/25) chore: add CHANGELOG; publish.yml manual-only cha… · <sub>2027‑01‑01</sub>
 - [`thinkshift#24`](https://github.com/zh683/thinkshift/pull/24) fix(evidence): embed simulated/estimate disclosur… · <sub>2027‑01‑01</sub>
 - **Release** [thinkshift `v0.5.0`](https://github.com/zh683/thinkshift/releases/tag/v0.5.0) · <sub>2027‑01‑01</sub>
 - **Release** [thinkshift `v0.4.0`](https://github.com/zh683/thinkshift/releases/tag/v0.4.0) · <sub>2027‑01‑01</sub>
-- **Release** [thinkshift `v0.3.0`](https://github.com/zh683/thinkshift/releases/tag/v0.3.0) · <sub>2027‑01‑01</sub>
 <!-- recent_activity ends -->
 
 </td>
