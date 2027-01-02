@@ -91,7 +91,7 @@
 #### Active Repositories
 
 <!-- recent_repos starts -->
-- [**thinkshift**](https://github.com/zh683/thinkshift)<br /><sub>`Python` · ★ 1 · updated 2027‑01‑01</sub>
+- [**thinkshift**](https://github.com/zh683/thinkshift)<br /><sub>`Python` · ★ 1 · updated 2027‑01‑02</sub>
 <!-- recent_repos ends -->
 
 </td>
@@ -100,9 +100,9 @@
 #### Latest Releases & Commits
 
 <!-- recent_activity starts -->
-- [`thinkshift#21`](https://github.com/zh683/thinkshift/pull/21) Give ThinkShift a bilingual interactive demo and… · <sub>2027‑01‑01</sub>
+- [`thinkshift#25`](https://github.com/zh683/thinkshift/pull/25) chore: add CHANGELOG; publish.yml manual-only cha… · <sub>2027‑01‑01</sub>
+- [`thinkshift#24`](https://github.com/zh683/thinkshift/pull/24) fix(evidence): embed simulated/estimate disclosur… · <sub>2027‑01‑01</sub>
 - **Release** [thinkshift `v0.5.0`](https://github.com/zh683/thinkshift/releases/tag/v0.5.0) · <sub>2027‑01‑01</sub>
-- [`thinkshift#20`](https://github.com/zh683/thinkshift/pull/20) v0.5.0 · Automatic native agent routing and per-t… · <sub>2027‑01‑01</sub>
 - **Release** [thinkshift `v0.4.0`](https://github.com/zh683/thinkshift/releases/tag/v0.4.0) · <sub>2027‑01‑01</sub>
 - **Release** [thinkshift `v0.3.0`](https://github.com/zh683/thinkshift/releases/tag/v0.3.0) · <sub>2027‑01‑01</sub>
 <!-- recent_activity ends -->
