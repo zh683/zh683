@@ -54,10 +54,10 @@
 
 <p align="center">
   <samp>
-    Flagship: <a href="https://github.com/zh683/thinkshift"><b>ThinkShift v0.5.0</b></a> &nbsp;·&nbsp;
+    Flagship: <a href="https://github.com/zh683/thinkshift"><b>ThinkShift v0.6.0</b></a> &nbsp;·&nbsp;
     <a href="https://zh683.github.io/thinkshift">Interactive Replay ↗</a> &nbsp;·&nbsp;
     <a href="https://github.com/zh683/thinkshift/blob/main/docs/research.md">9-Paper Research Foundations ↗</a> &nbsp;·&nbsp;
-    <a href="https://github.com/zh683/thinkshift#native-agent-integrations-codex-cli--google-antigravity">Codex · Claude · Cursor · Antigravity</a>
+    <a href="https://github.com/zh683/thinkshift#native-agent-integrations-codex-cli--google-antigravity">Works with 12 Agents · Auto-Install</a>
   </samp>
 </p>
 
